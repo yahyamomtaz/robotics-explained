@@ -1,0 +1,83 @@
+import {
+  OpenLoopRover,
+  BangBangChatter,
+  LoopRateExplorer,
+} from "./widgets";
+
+Imagine you have a small wheeled rover parked at $x = 0.8\text{ m}$ and a landing pad exactly $7.0\text{ m}$ straight ahead at $x = 7.8\text{ m}$.
+
+As a software engineer, your first instinct is direct: command both wheels forward at $2.0\text{ m/s}$ for $3.5\text{ s}$ and stop. Since $2.0 \times 3.5 = 7.0$, the rover should land dead center on the pad.
+
+Try running that exact command below.
+
+<OpenLoopRover />
+
+In **Ideal Mode**, the timed script works on the first try. Now flip on **Real Floor Disturbances** and run the exact same command again.
+
+Why did the rover veer wide and stop short? Nothing broke in your code. The problem is that physical hardware never matches your mental constants:
+
+- **Motor mismatch**: two nominally identical DC gearmotors often differ in speed by 3% to 6% at the same voltage. Even a small left-versus-right difference produces a steady angular rate $\omega = (v_R - v_L) / L$, curving the rover away from a straight line.
+- **Wheel slip**: dust or smooth tile cuts effective forward distance without changing how fast the motor shaft spins.
+- **Unmodeled bumps**: rolling over a cable or floor seam injects a sudden heading kick that the script never notices.
+
+Executing a pre-planned sequence of commands without measuring the outcome is called **open-loop control**. Open-loop code assumes the physical world obeys your script silently. In reality, tiny unmeasured errors integrate over time into large position errors.
+
+<KeyInsight title="State, plant, and closing the loop">
+In robotics, the physical machine you are trying to move is the **plant**, and its minimal physical description—here the pose $(x, y, \theta)$—is its **state**. When you enable **Close the Loop** in the playground above, the **controller** stops trusting a stopwatch. Instead, it continuously senses state, computes the error toward the target, and updates steering commands—surviving the exact same motor lag, slip, and floor seam.
+</KeyInsight>
+
+## The simplest closed-loop rule: Bang-Bang control
+
+If measuring error fixes open-loop drift, how simple can a closed-loop **controller** be?
+
+Consider a 1D cart sliding along a rail toward a target position $x_{\text{target}}$. Define the position error at time $t$ as:
+
+$$
+e(t) = x_{\text{target}} - x(t)
+$$
+
+The crudest possible feedback law is **bang-bang control** (the same logic inside an old home thermostat): if you are behind the target, push forward at full force; if you are past it, push backward at full force.
+
+```ts
+function computeForce(error: number, maxForce: number, deadband: number): number {
+  if (error > deadband) return maxForce;
+  if (error < -deadband) return -maxForce;
+  return 0;
+}
+```
+
+Watch what happens when that simple `if/else` drives a physical cart with mass (inertia).
+
+<BangBangChatter />
+
+<TryIt title="Experiment with inertia and deadband">
+1. Leave **Deadband** at `0.00 m` and slowly drag **Sample Interval $\Delta t$** up to `250 ms`. Notice the overshoot and **Crossings** climb as the cart keeps firing full thrust after crossing the target.
+2. Add a **Deadband** of `0.25 m` to calm the chattering—then add a constant **Wind / Slope Force** of `-2.0 N`. The cart stops chattering, yet now sags away from the true target.
+</TryIt>
+
+Notice two lessons at once:
+
+1. **Feedback beats disturbance.** Even with a constant `-2.0 N` wind pushing backward, the bang-bang rule still drives the cart to the target region without needing to know the wind exists.
+2. **Binary output fights inertia.** Because the cart carries momentum when it crosses $e(t) = 0$, reversing thrust only *after* crossing guarantees overshoot. With zero deadband, the actuator chatters back and forth forever; adding a deadband quiets the oscillation at the cost of steady-state inaccuracy.
+
+Solving chattering smoothly requires scaling force proportionally to error and velocity—which is exactly where **Chapter 2: Feedback and PID Control** picks up.
+
+## Why loop frequency ($\Delta t$) is a stability parameter
+
+In ordinary web or backend software, running a background job every 50 ms versus every 500 ms is usually a throughput or UX choice. In robotics, the period $\Delta t = 1 / f$ of your **sense–think–act loop** directly determines whether the robot stays upright or crashes.
+
+Between two consecutive ticks of your software loop, physical reality does not pause. The robot continues moving continuously while holding your previous steering command constant (a behavior called a **zero-order hold**).
+
+Test the exact same steering controller below while changing only one parameter: the software loop frequency in Hertz (Hz).
+
+<LoopRateExplorer />
+
+At **50–100 Hz** ($\Delta t = 10\text{–}20\text{ ms}$), the robot samples the curve frequently enough that its straight-line corrections hug the centerline cleanly. Drop the loop toward **4 Hz** ($\Delta t = 250\text{ ms}$) to watch the trajectory weave, then drop to **2 Hz** ($\Delta t = 500\text{ ms}$) and watch the amber sample dots spread apart: by the time the software wakes up to read the sensors again, the outdated steering command has already aimed the robot into the wall.
+
+<KeyInsight title="Takeaway for software engineers">
+A control algorithm is never just a pure function `u = controller(state)`. Its behavior is coupled to **how fast and how predictably it runs**. A garbage-collection pause or blocking network call inside a control loop acts like dropping your loop rate mid-turn.
+</KeyInsight>
+
+<SimBoundary>
+All three playgrounds in this chapter assume **instant, noiseless state measurements** and **idealized friction**. Real robots must also deal with static-friction deadbands (motors that refuse to budge at low voltage), battery voltage sag, gear backlash, and sensor noise that corrupts the state estimate before your controller ever sees it. We tackle smooth proportional/derivative control in Chapter 2 and noisy sensors in Chapter 5.
+</SimBoundary>

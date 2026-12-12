@@ -1,0 +1,29 @@
+If you write software for a living, you have spent years inside a clean, deterministic world. When you assign `x = 2.0`, `x` becomes `2.0`. When a loop iterates over an array, no gust of wind nudges the loop counter off by three percent.
+
+Physical robots do not get that luxury. Motors lag, wheels slip on dust, sensors drift, and time keeps moving while your code is busy computing.
+
+This guide bridges the gap between software engineering and physical robotics. You do not need a hardware kit, a mechanical engineering degree, or a working ROS 2 installation. Every concept is taught through interactive browser playgrounds designed for you to **tinker with and break**.
+
+## How to read each chapter
+
+1. **Start with the software assumption.** Each chapter begins with a concrete task that looks straightforward to solve with ordinary code.
+2. **Break the playground first.** Before reading the math, push sliders to extremes, toggle disturbances on, and watch where naive code fails.
+3. **Learn the math only when you need it.** Equations appear right after a failure mode so every symbol corresponds to something you just watched happen on screen.
+
+## Shared vocabulary: software vs. robotics
+
+Several familiar programming words mean something narrower in robotics. Throughout this guide, we stick to one locked definition per concept:
+
+| Term | Usual software sense | Robotics sense in this guide |
+| --- | --- | --- |
+| **State** | In-memory variables | Minimal physical quantities (such as position, angle, and velocity) needed to predict future motion |
+| **Loop** | A `for` or `while` iteration | A timed sense–think–act cycle running at a fixed sample interval $\Delta t$ |
+| **Frame** | An animation tick or call stack | A coordinate origin and orientation attached to the world, chassis, or sensor |
+| **Latency** | Network round-trip delay | Total delay from physical measurement to actuator output |
+| **Model** | A database schema or ML checkpoint | Mathematical equations describing how a robot moves or how a sensor measures the world |
+
+<SimBoundary title="What browser simulations can and cannot teach">
+Interactive browser simulations teach algorithmic structure, stability boundaries, coordinate geometry, and estimation trade-offs. They do **not** replace electrical safety, actuator sizing, mechanical tolerances, real-time firmware debugging, or hardware-in-the-loop testing. Every chapter ends with a note pointing out where its simplified model diverges from physical hardware.
+</SimBoundary>
+
+Ready to see your first clean software command fall apart on a realistic floor? Continue to **Chapter 1: Sense, Think, Act**.
