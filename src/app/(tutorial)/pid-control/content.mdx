@@ -1,0 +1,64 @@
+import { HoverDronePID, WindupTrap, LatencyBreaker } from "./widgets";
+
+In Chapter 1, bang-bang control solved open-loop drift, yet created a new problem: pushing at full force until you cross the target guarantees overshoot and chattering.
+
+The natural software fix seems obvious: scale the motor command proportionally to the error $e(t) = y_{\text{target}} - y(t)$. Far away, push hard; close to the target, push gently.
+
+Try running a 1 kg hovering drone with **P only** below—and watch why pushing proportional to error is not enough.
+
+<HoverDronePID />
+
+Three distinct behaviors appear as you add each term of a **PID controller**:
+
+$$
+u(t) = K_p\,e(t) + K_i \int_0^t e(\tau)\,d\tau - K_d\,\dot{y}(t)
+$$
+
+1. **Proportional ($P = K_p\,e$)** acts like a virtual spring pulling the drone toward $3.0\text{ m}$. By itself, a spring has no brakes: the drone builds upward momentum as it approaches the target, shoots right past it, and oscillates.
+2. **Derivative ($D = -K_d\,\dot{y}$)** acts like virtual air resistance (damping) opposing velocity. Tap **P + D (sags)** above and watch the bounce disappear—yet the drone now settles *below* $3.0\text{ m}$! Why? Holding a 1 kg drone against gravity requires $9.81\text{ N}$ of upward thrust. If $e(t) = 0$ and $\dot{y}(t) = 0$, both $P$ and $D$ output zero, so the drone has to sag below the target just to keep enough proportional error alive to balance gravity.
+3. **Integral ($I = K_i \int e\,dt$)** accumulates past error over time. As long as the drone sits below $3.0\text{ m}$, $I$ quietly climbs until it supplies the exact $9.81\text{ N}$ needed to cancel gravity (plus any constant wind force), letting $P$ and $D$ relax to zero right on the target.
+
+<KeyInsight title="Present, past, and rate of change">
+In code, a PID controller is roughly ten lines of arithmetic: **P** reacts to present error, **I** remembers persistent bias that P cannot erase, and **D** brakes against velocity so inertia does not carry the robot past the goal.
+</KeyInsight>
+
+## The trap hiding inside the I term: Integrator windup
+
+Once you add an integral accumulator, real hardware introduces a nasty edge case that pure math hides: **actuator saturation**.
+
+A motor cannot produce infinite thrust. Suppose our drone's rotors max out at $22\text{ N}$, and something temporarily blocks the drone below its target—a snag, a low ceiling, or a heavy takeoff load. While the drone stays stuck below $3.0\text{ m}$, the error $e(t)$ remains large and positive every tick. The software keeps adding to `integral += error * dt` even though the motors are already pinned at 100%.
+
+Watch what happens the moment the obstacle clears.
+
+<WindupTrap />
+
+Without anti-windup, the integral term has ballooned far above the $9.81\text{ N}$ needed to hover. Once the drone breaks free, the rotors stay slammed at maximum thrust until the drone rockets well past the target and spends enough time *above* $3.0\text{ m}$ to unwind the bloated sum.
+
+The fix is a classic systems guard called **anti-windup clamping**: whenever the raw controller output already exceeds the actuator's physical limits and the current error would push it even deeper into saturation, pause the accumulator.
+
+```ts
+const saturatedHigh = rawOutput > maxThrust && error > 0;
+const saturatedLow = rawOutput < 0 && error < 0;
+
+if (!saturatedHigh && !saturatedLow) {
+  integral += error * dt;
+}
+```
+
+## Why latency breaks tuned gains
+
+In web services, $120\text{ ms}$ of latency feels snappy. Inside a physical feedback loop, $120\text{ ms}$ of **latency**—the total delay from physical motion through sensor readout, serialization, control math, and motor response—can turn a rock-solid controller violent.
+
+Delay introduces **phase lag**: your derivative term is trying to brake against the velocity the drone had $120\text{ ms}$ *ago*. When the delay reaches a quarter-cycle of the drone's oscillation, the braking force arrives in phase with the new motion and starts pumping energy *into* the bounce instead of removing it.
+
+Test the exact same well-damped gains below while dragging only the sensor delay buffer.
+
+<LatencyBreaker />
+
+<TryIt title="Watch the ghost separate from reality">
+Start at **0 ms** and confirm the drone lands cleanly on $3.0\text{ m}$ in about a second. Jump to **100 ms**, then **150 ms**. Watch the dashed amber ghost (the stale altitude the software actually sees): when the real drone peaks and begins falling, the controller still thinks it is climbing—and cuts thrust at the worst possible moment.
+</TryIt>
+
+<SimBoundary>
+Our 1D hover model differentiates a clean, noiseless altitude signal. On real hardware, computing `(y[k] - y[k-1]) / dt` amplifies high-frequency encoder or barometer noise, so production PID controllers apply a low-pass filter to the derivative term (or read angular rate directly from a gyroscope). Physical motors also face thermal limits, propeller inflow dynamics, and structural frame vibrations omitted here.
+</SimBoundary>

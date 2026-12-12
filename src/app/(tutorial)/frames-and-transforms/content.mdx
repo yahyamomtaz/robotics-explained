@@ -1,0 +1,74 @@
+import {
+  TransformOrderLab,
+  SensorToWorldMapper,
+  GimbalLockPreview,
+} from "./widgets";
+
+In 2D graphics or CRUD software, positions usually live in one global `(x, y)` coordinate system. A physical robot does not have that simplicity: its wheel odometry knows where the chassis sits on the floor, its LiDAR only knows distances relative to its own spinning lens, and its gripper only knows where its fingers sit relative to the wrist.
+
+Each of those attached coordinate origins and orientations is a **frame**. Moving between frames requires chaining rigid-body rotations and translations—and the first surprise hits almost immediately.
+
+## Why order matters: $T_1 \cdot T_2 \neq T_2 \cdot T_1$
+
+Suppose you give a rover two body-frame instructions: move forward $2.2\text{ m}$, and rotate $90^\circ$ counterclockwise. Does the order matter?
+
+Try swapping the order below.
+
+<TransformOrderLab />
+
+Moving forward $2.2\text{ m}$ and turning left parks the rover at $(2.2, 0)$ facing north. Turning left first and moving forward $2.2\text{ m}$ parks it at $(0, 2.2)$ facing north—more than three meters away from the first spot.
+
+To chain arbitrary rotations and translations with a single operation (matrix multiplication), robotics packs a 2D rotation angle $\theta$ and translation $(t_x, t_y)$ into a **$3\times 3$ homogeneous transformation matrix** in $SE(2)$:
+
+$$
+T = \begin{bmatrix}
+\cos\theta & -\sin\theta & t_x \\
+\sin\theta & \cos\theta & t_y \\
+0 & 0 & 1
+\end{bmatrix}
+$$
+
+Inspect the bottom-right matrix in the playground when you tap **Swap Order**. Because matrix multiplication is non-commutative ($T_1 T_2 \neq T_2 T_1$), flipping two factors in a robotics pipeline silently moves your robot or your obstacles into the wrong part of the room.
+
+<KeyInsight title="Treat frame names like static types">
+Experienced robotics engineers name every transform explicitly with both endpoints—for example `T_world_from_base` and `T_base_from_lidar`. When you chain them, adjacent labels cancel like unit fractions:
+
+$$
+p_{\text{world}} = T_{\text{world}\leftarrow\text{base}} \; T_{\text{base}\leftarrow\text{lidar}} \; p_{\text{lidar}}
+$$
+
+If two adjacent names do not match, you have caught a transform bug before running the robot.
+</KeyInsight>
+
+## Chaining frames: Sensor → Base → World
+
+Every real robot maintains a **transform tree** (the core concept behind ROS `tf2`). The floor map lives in `world`, the chassis lives in `base`, and an off-center angled LiDAR sits in `lidar`.
+
+Tap anywhere on the arena below to place an obstacle, then watch how one physical object produces three different coordinate pairs—and see what happens when code skips the sensor mount transform.
+
+<SensorToWorldMapper />
+
+Notice that moving from `world` *back* to `lidar` uses the **inverse transform** $T_{\text{lidar}\leftarrow\text{world}} = T_{\text{world}\leftarrow\text{lidar}}^{-1}$. For any rigid-body matrix, you never need a slow general matrix inverse—transposing the rotation block $R^T$ and negating the rotated translation $-R^T t$ gives the exact inverse in closed form:
+
+$$
+T^{-1} = \begin{bmatrix}
+R^T & -R^T t \\
+0 & 1
+\end{bmatrix}
+$$
+
+## Why 3D rotations break Euler angles: Gimbal lock
+
+In 2D, one scalar angle $\theta$ describes orientation completely. In 3D, engineers naturally reach for three familiar angles—**yaw** (turn left/right around $Z$), **pitch** (nose up/down around $Y$), and **roll** (tilt wings around $X$)—known as **Euler angles**.
+
+Euler angles are intuitive to read in a UI, yet they hide a geometric trap called **gimbal lock**. Pitch the 3D craft below straight up to $90^\circ$ and try moving Yaw and Roll.
+
+<GimbalLockPreview />
+
+At $\text{pitch} = 90^\circ$, the middle pitch ring rotates the inner roll ring straight onto the exact same plane as the outer yaw ring. Their rotation axes align completely (`Axis overlap: 100%`). Turning Yaw by $+20^\circ$ and Roll by $+20^\circ$ produces the identical 3D spin—you have lost an entire rotational degree of freedom.
+
+Near $\pm 90^\circ$ pitch, small desired rotations require massive, discontinuous jumps in yaw and roll. That is why flight controllers, robotic arms, and simulation engines store 3D orientations internally as **$3\times 3$ rotation matrices** or **unit quaternions** ($q = (w, x, y, z)$ with $\|q\| = 1$), converting to Euler angles only when printing numbers for humans.
+
+<SimBoundary>
+Our transform widgets assume exact, stationary frame offsets and instantaneous timestamps. On physical hardware, measuring `T_base_from_lidar` to sub-millimeter and sub-degree precision requires dedicated **extrinsic calibration**. Equally important, if a spinning camera or LiDAR timestamp lags chassis odometry by even $20\text{ ms}$ during a fast turn, static obstacles smear into curved arcs across the map.
+</SimBoundary>

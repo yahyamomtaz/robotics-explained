@@ -61,8 +61,8 @@ export function ChapterNav({ slug }: ChapterNavProps) {
             You&apos;ve reached the end of the tutorial, for now
           </h2>
           <p className="mt-1 text-sm text-muted">
-            Chapter 2 (Feedback and PID Control) and Chapter 3 (Coordinate
-            Frames and Transforms) are up next on the roadmap.
+            Part 2—Kinematics, Sensors &amp; Noise, and State Estimation
+            (Chapters 4–6)—is up next on the roadmap.
           </p>
         </div>
       )}

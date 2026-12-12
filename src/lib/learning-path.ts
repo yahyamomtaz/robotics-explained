@@ -45,6 +45,8 @@ export const learningPath: LearningPart[] = [
 
 export const widgetCounts: Record<string, number> = {
   "sense-think-act": 3,
+  "pid-control": 3,
+  "frames-and-transforms": 3,
 };
 
 export function getWidgetCount(slug: string): number {

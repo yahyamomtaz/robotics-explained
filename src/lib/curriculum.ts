@@ -42,6 +42,7 @@ export const chapters: Chapter[] = [
     prerequisites: [1],
     description:
       "Why pushing harder causes oscillation, how P, I, and D terms stabilize physical motion, and how actuator saturation and sensor latency break tuned loops.",
+    ready: true,
   },
   {
     id: 3,
@@ -52,6 +53,7 @@ export const chapters: Chapter[] = [
     prerequisites: [1],
     description:
       "Chain homogeneous transforms between world, chassis, camera, and gripper frames—and discover why matrix order bugs and gimbal lock happen.",
+    ready: true,
   },
   {
     id: 4,
