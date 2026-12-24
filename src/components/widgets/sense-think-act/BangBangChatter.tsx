@@ -126,7 +126,7 @@ export default function BangBangChatter() {
               y1={64}
               x2={RAIL_W - 28}
               y2={64}
-              stroke="#d1d5db"
+              stroke="#334155"
               strokeWidth={4}
               strokeLinecap="round"
             />
@@ -137,7 +137,7 @@ export default function BangBangChatter() {
                   y1={64}
                   x2={railX(tick)}
                   y2={72}
-                  stroke="#9ca3af"
+                  stroke="#64748b"
                   strokeWidth={1.5}
                 />
                 <text
@@ -145,7 +145,7 @@ export default function BangBangChatter() {
                   y={86}
                   textAnchor="middle"
                   fontSize={10}
-                  fill="#6b7280"
+                  fill="#94a3b8"
                 >
                   {tick}m
                 </text>
@@ -158,8 +158,8 @@ export default function BangBangChatter() {
                 y={22}
                 width={deadbandPx * 2}
                 height={42}
-                fill="#dbeafe"
-                opacity={0.75}
+                fill="#3b82f6"
+                opacity={0.18}
               />
             )}
 
@@ -168,7 +168,7 @@ export default function BangBangChatter() {
               y1={16}
               x2={targetPx}
               y2={64}
-              stroke="#3b82f6"
+              stroke="#60a5fa"
               strokeWidth={2}
               strokeDasharray="4 3"
             />
@@ -178,7 +178,7 @@ export default function BangBangChatter() {
               textAnchor="middle"
               fontSize={10}
               fontWeight={700}
-              fill="#1d4ed8"
+              fill="#93c5fd"
             >
               Target ({params.targetX.toFixed(1)} m)
             </text>
@@ -211,14 +211,14 @@ export default function BangBangChatter() {
               width={32}
               height={22}
               rx={5}
-              fill="#1a1a2e"
+              fill="#e6ebf5"
             />
-            <circle cx={cartPx - 9} cy={60} r={4} fill="#6b7280" />
-            <circle cx={cartPx + 9} cy={60} r={4} fill="#6b7280" />
+            <circle cx={cartPx - 9} cy={60} r={4} fill="#94a3b8" />
+            <circle cx={cartPx + 9} cy={60} r={4} fill="#94a3b8" />
           </svg>
         </div>
 
-        <div className="overflow-hidden rounded-lg border border-border bg-white">
+        <div className="overflow-hidden rounded-lg border border-border bg-surface">
           <svg
             viewBox={`0 0 ${PLOT_W} ${PLOT_H}`}
             className="block h-auto w-full"
@@ -231,8 +231,8 @@ export default function BangBangChatter() {
                 y={deadbandTopY}
                 width={PLOT_W - 52}
                 height={deadbandHeight}
-                fill="#dbeafe"
-                opacity={0.6}
+                fill="#3b82f6"
+                opacity={0.16}
               />
             )}
             <line
@@ -240,7 +240,7 @@ export default function BangBangChatter() {
               y1={targetLineY}
               x2={PLOT_W - 16}
               y2={targetLineY}
-              stroke="#3b82f6"
+              stroke="#60a5fa"
               strokeWidth={1.5}
               strokeDasharray="5 4"
             />
@@ -249,7 +249,7 @@ export default function BangBangChatter() {
               y1={14}
               x2={36}
               y2={PLOT_H - 22}
-              stroke="#e5e7eb"
+              stroke="#222b3b"
               strokeWidth={1}
             />
             <line
@@ -257,10 +257,10 @@ export default function BangBangChatter() {
               y1={PLOT_H - 22}
               x2={PLOT_W - 16}
               y2={PLOT_H - 22}
-              stroke="#e5e7eb"
+              stroke="#222b3b"
               strokeWidth={1}
             />
-            <text x={32} y={20} textAnchor="end" fontSize={10} fill="#6b7280">
+            <text x={32} y={20} textAnchor="end" fontSize={10} fill="#94a3b8">
               10m
             </text>
             <text
@@ -268,7 +268,7 @@ export default function BangBangChatter() {
               y={PLOT_H - 20}
               textAnchor="end"
               fontSize={10}
-              fill="#6b7280"
+              fill="#94a3b8"
             >
               -1m
             </text>
@@ -277,7 +277,7 @@ export default function BangBangChatter() {
               y={PLOT_H - 6}
               textAnchor="end"
               fontSize={10}
-              fill="#6b7280"
+              fill="#94a3b8"
             >
               Time (rolling 8 s window)
             </text>
@@ -285,7 +285,7 @@ export default function BangBangChatter() {
               <polyline
                 points={plotPoints}
                 fill="none"
-                stroke="#1a1a2e"
+                stroke="#e6ebf5"
                 strokeWidth={2}
                 strokeLinejoin="round"
               />

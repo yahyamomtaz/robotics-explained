@@ -126,7 +126,7 @@ export default function WindupTrap() {
           }
         />
 
-        <div className="overflow-hidden rounded-lg border border-border bg-white">
+        <div className="overflow-hidden rounded-lg border border-border bg-surface">
           <svg
             viewBox={`0 0 ${PLOT_W} ${PLOT_H}`}
             className="block h-auto w-full"
@@ -139,15 +139,15 @@ export default function WindupTrap() {
               y={14}
               width={Math.max(0, pinEndX - 36)}
               height={PLOT_H - 36}
-              fill="#fef3c7"
-              opacity={0.55}
+              fill="#f59e0b"
+              opacity={0.14}
             />
             <line
               x1={36}
               y1={mapY(params.pinCeilingY)}
               x2={pinEndX}
               y2={mapY(params.pinCeilingY)}
-              stroke="#f59e0b"
+              stroke="#fbbf24"
               strokeWidth={2.5}
             />
             <text
@@ -156,7 +156,7 @@ export default function WindupTrap() {
               textAnchor="middle"
               fontSize={10}
               fontWeight={600}
-              fill="#b45309"
+              fill="#fcd34d"
             >
               Pinned (motors saturated)
             </text>
@@ -167,7 +167,7 @@ export default function WindupTrap() {
               y1={mapY(params.targetY)}
               x2={PLOT_W - 16}
               y2={mapY(params.targetY)}
-              stroke="#3b82f6"
+              stroke="#60a5fa"
               strokeWidth={1.5}
               strokeDasharray="5 4"
             />
@@ -177,7 +177,7 @@ export default function WindupTrap() {
               textAnchor="end"
               fontSize={10}
               fontWeight={600}
-              fill="#1d4ed8"
+              fill="#93c5fd"
             >
               Target 3.0 m
             </text>
@@ -189,7 +189,7 @@ export default function WindupTrap() {
                 y={mapY(alt) + 3}
                 textAnchor="end"
                 fontSize={10}
-                fill="#6b7280"
+                fill="#94a3b8"
               >
                 {alt}m
               </text>
@@ -200,7 +200,7 @@ export default function WindupTrap() {
               y1={14}
               x2={36}
               y2={PLOT_H - 22}
-              stroke="#e5e7eb"
+              stroke="#334155"
               strokeWidth={1}
             />
             <line
@@ -208,7 +208,7 @@ export default function WindupTrap() {
               y1={PLOT_H - 22}
               x2={PLOT_W - 16}
               y2={PLOT_H - 22}
-              stroke="#e5e7eb"
+              stroke="#334155"
               strokeWidth={1}
             />
 

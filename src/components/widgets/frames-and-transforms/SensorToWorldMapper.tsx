@@ -128,7 +128,7 @@ export default function SensorToWorldMapper() {
                 y1={0}
                 x2={toSvgX(gx)}
                 y2={SVG_H}
-                stroke="#e5e7eb"
+                stroke="#1e293b"
                 strokeWidth={1}
               />
             ))}
@@ -139,7 +139,7 @@ export default function SensorToWorldMapper() {
                 y1={toSvgY(gy)}
                 x2={SVG_W}
                 y2={toSvgY(gy)}
-                stroke="#e5e7eb"
+                stroke="#1e293b"
                 strokeWidth={1}
               />
             ))}
@@ -165,24 +165,24 @@ export default function SensorToWorldMapper() {
                 width={52}
                 height={36}
                 rx={6}
-                fill="#1a1a2e"
-                fillOpacity={0.1}
-                stroke="#1a1a2e"
+                fill="#e6ebf5"
+                fillOpacity={0.12}
+                stroke="#e6ebf5"
                 strokeWidth={1.75}
               />
               {/* Base frame X (red) and Y (green) */}
-              <line x1={0} y1={0} x2={34} y2={0} stroke="#ef4444" strokeWidth={2} />
-              <line x1={0} y1={0} x2={0} y2={-28} stroke="#10b981" strokeWidth={2} />
-              <circle cx={0} cy={0} r={3} fill="#1a1a2e" />
+              <line x1={0} y1={0} x2={34} y2={0} stroke="#f87171" strokeWidth={2} />
+              <line x1={0} y1={0} x2={0} y2={-28} stroke="#34d399" strokeWidth={2} />
+              <circle cx={0} cy={0} r={3} fill="#e6ebf5" />
             </g>
 
             {/* Off-center LiDAR mount + sensor axes */}
             <g
               transform={`translate(${toSvgX(sensorOriginWorld.x)}, ${toSvgY(sensorOriginWorld.y)}) rotate(${-sensorWorldDeg})`}
             >
-              <line x1={0} y1={0} x2={24} y2={0} stroke="#3b82f6" strokeWidth={2} />
-              <line x1={0} y1={0} x2={0} y2={-18} stroke="#8b5cf6" strokeWidth={2} />
-              <circle cx={0} cy={0} r={5} fill="#3b82f6" stroke="#ffffff" strokeWidth={1.5} />
+              <line x1={0} y1={0} x2={24} y2={0} stroke="#60a5fa" strokeWidth={2} />
+              <line x1={0} y1={0} x2={0} y2={-18} stroke="#a78bfa" strokeWidth={2} />
+              <circle cx={0} cy={0} r={5} fill="#3b82f6" stroke="#0f141f" strokeWidth={1.5} />
             </g>
 
             {/* Buggy obstacle estimate (omitting T_base_lidar) */}
@@ -216,8 +216,8 @@ export default function SensorToWorldMapper() {
               cx={toSvgX(obstacleWorld.x)}
               cy={toSvgY(obstacleWorld.y)}
               r={7}
-              fill="#f59e0b"
-              stroke="#ffffff"
+              fill="#fbbf24"
+              stroke="#0f141f"
               strokeWidth={2}
             />
             <text
@@ -226,7 +226,7 @@ export default function SensorToWorldMapper() {
               textAnchor="middle"
               fontSize={10}
               fontWeight={600}
-              fill="#1a1a2e"
+              fill="#e6ebf5"
             >
               Obstacle (tap to move)
             </text>

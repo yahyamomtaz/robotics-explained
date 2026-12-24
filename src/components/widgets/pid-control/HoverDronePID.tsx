@@ -146,7 +146,7 @@ export default function HoverDronePID() {
                 key={preset.label}
                 type="button"
                 onClick={() => resetWith({ ...params, ...preset.patch })}
-                className="min-h-8 rounded-md border border-border bg-white px-2.5 text-xs font-medium text-muted transition-colors hover:bg-surface hover:text-foreground"
+                className="min-h-8 rounded-md border border-border bg-surface px-2.5 text-xs font-medium text-muted transition-colors hover:border-foreground/25 hover:text-foreground"
               >
                 {preset.label}
               </button>
@@ -179,7 +179,7 @@ export default function HoverDronePID() {
                 textAnchor="end"
                 fontSize={10}
                 fontWeight={600}
-                fill="#1d4ed8"
+                fill="#93c5fd"
               >
                 3.0 m
               </text>
@@ -190,7 +190,7 @@ export default function HoverDronePID() {
                 y1={mapAltY(0, SHAFT_H)}
                 x2={SHAFT_W - 12}
                 y2={mapAltY(0, SHAFT_H)}
-                stroke="#9ca3af"
+                stroke="#475569"
                 strokeWidth={2}
               />
 
@@ -245,11 +245,11 @@ export default function HoverDronePID() {
                   y1={0}
                   x2={26}
                   y2={0}
-                  stroke="#1a1a2e"
+                  stroke="#e6ebf5"
                   strokeWidth={3.5}
                   strokeLinecap="round"
                 />
-                <rect x={-10} y={-5} width={20} height={10} rx={3} fill="#1a1a2e" />
+                <rect x={-10} y={-5} width={20} height={10} rx={3} fill="#e6ebf5" />
                 <line
                   x1={-32}
                   y1={-4}
@@ -282,7 +282,7 @@ export default function HoverDronePID() {
           </div>
 
           {/* Altitude vs Time Plot */}
-          <div className="overflow-hidden rounded-lg border border-border bg-white">
+          <div className="overflow-hidden rounded-lg border border-border bg-surface">
             <svg
               viewBox={`0 0 ${PLOT_W} ${PLOT_H}`}
               className="block h-auto w-full"
@@ -294,15 +294,15 @@ export default function HoverDronePID() {
                 y={bandTopY}
                 width={PLOT_W - 48}
                 height={bandH}
-                fill="#dbeafe"
-                opacity={0.65}
+                fill="#3b82f6"
+                opacity={0.16}
               />
               <line
                 x1={34}
                 y1={targetPlotY}
                 x2={PLOT_W - 14}
                 y2={targetPlotY}
-                stroke="#3b82f6"
+                stroke="#60a5fa"
                 strokeWidth={1.5}
                 strokeDasharray="5 4"
               />
@@ -315,7 +315,7 @@ export default function HoverDronePID() {
                       y1={gy}
                       x2={PLOT_W - 14}
                       y2={gy}
-                      stroke="#f3f4f6"
+                      stroke="#1e293b"
                       strokeWidth={1}
                     />
                     <text
@@ -323,7 +323,7 @@ export default function HoverDronePID() {
                       y={gy + 3}
                       textAnchor="end"
                       fontSize={10}
-                      fill="#6b7280"
+                      fill="#94a3b8"
                     >
                       {alt}m
                     </text>
@@ -335,7 +335,7 @@ export default function HoverDronePID() {
                 y1={14}
                 x2={34}
                 y2={PLOT_H - 22}
-                stroke="#e5e7eb"
+                stroke="#334155"
                 strokeWidth={1}
               />
               <text
@@ -343,7 +343,7 @@ export default function HoverDronePID() {
                 y={PLOT_H - 6}
                 textAnchor="end"
                 fontSize={10}
-                fill="#6b7280"
+                fill="#94a3b8"
               >
                 Rolling 8 s window · Peak overshoot: {overshoot.toFixed(0)}%
               </text>
@@ -351,7 +351,7 @@ export default function HoverDronePID() {
                 <polyline
                   points={plotPoints}
                   fill="none"
-                  stroke="#1a1a2e"
+                  stroke="#e6ebf5"
                   strokeWidth={2}
                   strokeLinejoin="round"
                 />

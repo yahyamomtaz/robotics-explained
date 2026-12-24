@@ -5,6 +5,7 @@ import {
   SimBoundary,
   TryIt,
 } from "@/components/mdx/Callouts";
+import { Quiz } from "@/components/quiz/Quiz";
 
 export function useMDXComponents(components: MDXComponents): MDXComponents {
   return {
@@ -12,6 +13,7 @@ export function useMDXComponents(components: MDXComponents): MDXComponents {
     KeyInsight,
     TryIt,
     SimBoundary,
+    Quiz,
     ...components,
   };
 }

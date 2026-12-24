@@ -59,7 +59,7 @@ export default function HomePage() {
             <li key={part.title}>
               <a
                 href={`#part-${i + 1}`}
-                className="block rounded-xl border border-border bg-white p-3 transition-shadow hover:shadow-sm"
+                className="block rounded-xl border border-border bg-widget-bg p-3 transition-colors hover:border-foreground/25"
               >
                 <div
                   className="h-1.5 rounded-full"

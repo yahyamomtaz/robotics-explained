@@ -184,7 +184,7 @@ export default function GimbalLockPreview() {
               setPitch(20);
               setRoll(0);
             }}
-            className="min-h-8 rounded-md border border-border bg-white px-3 py-1.5 text-xs font-medium text-muted transition-colors hover:bg-surface hover:text-foreground"
+            className="min-h-8 rounded-md border border-border bg-surface px-3 py-1.5 text-xs font-medium text-muted transition-colors hover:border-foreground/25 hover:text-foreground"
           >
             Level Flight
           </button>
@@ -243,9 +243,9 @@ export default function GimbalLockPreview() {
             {/* Aircraft/camera body */}
             <polygon
               points={rings.bodyPoly}
-              fill="#1a1a2e"
-              fillOpacity={0.85}
-              stroke="#ffffff"
+              fill="#e6ebf5"
+              fillOpacity={0.9}
+              stroke="#0f141f"
               strokeWidth={1.25}
             />
             {/* Up fin vector */}
@@ -254,22 +254,22 @@ export default function GimbalLockPreview() {
               y1={rings.origin.y}
               x2={rings.upTip.x}
               y2={rings.upTip.y}
-              stroke="#10b981"
+              stroke="#34d399"
               strokeWidth={2.5}
               strokeLinecap="round"
             />
             {/* Nose dot */}
-            <circle cx={rings.nose.x} cy={rings.nose.y} r={3.5} fill="#ef4444" />
+            <circle cx={rings.nose.x} cy={rings.nose.y} r={3.5} fill="#f87171" />
 
             {/* Legend */}
             <g transform="translate(14, 18)" fontSize={10} fontWeight={600}>
-              <text x={0} y={0} fill="#3b82f6">
+              <text x={0} y={0} fill="#60a5fa">
                 ● Yaw ring (Z)
               </text>
-              <text x={0} y={16} fill="#8b5cf6">
+              <text x={0} y={16} fill="#a78bfa">
                 ● Pitch ring (Y)
               </text>
-              <text x={0} y={32} fill={locked ? "#ef4444" : "#d97706"}>
+              <text x={0} y={32} fill={locked ? "#f87171" : "#fbbf24"}>
                 ● Roll ring (X)
               </text>
             </g>

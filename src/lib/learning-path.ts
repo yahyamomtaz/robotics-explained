@@ -14,7 +14,7 @@ export const learningPath: LearningPart[] = [
     promise:
       "Why open-loop scripts drift in physics, how feedback stabilizes motion, and how coordinate frames chain together.",
     accent: "#3b82f6",
-    ink: "#1d4ed8",
+    ink: "#93c5fd",
     slugs: ["sense-think-act", "pid-control", "frames-and-transforms"],
   },
   {
@@ -22,7 +22,7 @@ export const learningPath: LearningPart[] = [
     promise:
       "How robot arms solve reachability and how filtering turns noisy, drifting sensors into trustworthy beliefs.",
     accent: "#8b5cf6",
-    ink: "#6d28d9",
+    ink: "#c4b5fd",
     slugs: ["kinematics", "sensors-and-noise", "state-estimation"],
   },
   {
@@ -30,7 +30,7 @@ export const learningPath: LearningPart[] = [
     promise:
       "How robots build consistent maps, plan collision-free paths in joint space, and manipulate real physical objects.",
     accent: "#f59e0b",
-    ink: "#b45309",
+    ink: "#fcd34d",
     slugs: ["mapping-and-slam", "path-planning", "dynamics-and-contact"],
   },
   {
@@ -38,7 +38,7 @@ export const learningPath: LearningPart[] = [
     promise:
       "How policies learn directly in fast simulators and survive the jump onto physical hardware.",
     accent: "#10b981",
-    ink: "#047857",
+    ink: "#6ee7b7",
     slugs: ["learning-to-move"],
   },
 ];
@@ -47,6 +47,13 @@ export const widgetCounts: Record<string, number> = {
   "sense-think-act": 3,
   "pid-control": 3,
   "frames-and-transforms": 3,
+  kinematics: 3,
+  "sensors-and-noise": 2,
+  "state-estimation": 2,
+  "mapping-and-slam": 2,
+  "path-planning": 2,
+  "dynamics-and-contact": 2,
+  "learning-to-move": 2,
 };
 
 export function getWidgetCount(slug: string): number {

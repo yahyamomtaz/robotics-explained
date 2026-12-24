@@ -16,11 +16,11 @@ export function ChapterCard({
   return (
     <Link
       href={`/${chapter.slug}`}
-      className="group flex flex-col overflow-hidden rounded-2xl border border-border bg-white shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-lg"
+      className="group flex flex-col overflow-hidden rounded-2xl border border-border bg-widget-bg shadow-sm transition-all hover:-translate-y-0.5 hover:border-foreground/25 hover:shadow-lg"
     >
       <div
         className="aspect-[16/9] border-b border-border/60"
-        style={{ backgroundColor: `${accent}0d` }}
+        style={{ backgroundColor: `${accent}14` }}
       >
         <ChapterArt slug={chapter.slug} accent={accent} />
       </div>
@@ -57,7 +57,7 @@ function WidgetBadge({ count }: { count: number }) {
           cx={10}
           cy={4}
           r={2}
-          fill="white"
+          fill="#131926"
           stroke="currentColor"
           strokeWidth={1.5}
         />
@@ -65,7 +65,7 @@ function WidgetBadge({ count }: { count: number }) {
           cx={5}
           cy={12}
           r={2}
-          fill="white"
+          fill="#131926"
           stroke="currentColor"
           strokeWidth={1.5}
         />

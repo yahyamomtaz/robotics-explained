@@ -19,13 +19,13 @@ export function ChapterNav({ slug }: ChapterNavProps) {
       {next ? (
         <Link
           href={`/${next.slug}`}
-          className="group block overflow-hidden rounded-2xl border border-border bg-white shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-md"
+          className="group block overflow-hidden rounded-2xl border border-border bg-widget-bg shadow-sm transition-all hover:-translate-y-0.5 hover:border-foreground/25 hover:shadow-md"
         >
           <div className="grid sm:grid-cols-[200px_1fr]">
             {nextPart && (
               <div
                 className="flex items-center justify-center border-b border-border/60 sm:border-r sm:border-b-0"
-                style={{ backgroundColor: `${nextPart.part.accent}0d` }}
+                style={{ backgroundColor: `${nextPart.part.accent}14` }}
               >
                 <ChapterArt
                   slug={next.slug}
@@ -56,14 +56,29 @@ export function ChapterNav({ slug }: ChapterNavProps) {
           </div>
         </Link>
       ) : (
-        <div className="rounded-2xl border border-dashed border-border bg-surface/60 p-6">
-          <h2 className="text-lg font-bold text-foreground">
-            You&apos;ve reached the end of the tutorial, for now
+        <div className="rounded-2xl border border-success/30 bg-success/5 p-6">
+          <div className="font-mono text-xs font-semibold uppercase tracking-wider text-success">
+            Curriculum Complete · Chapters 1–10
+          </div>
+          <h2 className="mt-1 text-lg font-bold text-foreground">
+            You&apos;ve completed Learn Robotics Layer by Layer
           </h2>
-          <p className="mt-1 text-sm text-muted">
-            Part 2—Kinematics, Sensors &amp; Noise, and State Estimation
-            (Chapters 4–6)—is up next on the roadmap.
+          <p className="mt-1.5 text-sm text-muted">
+            From open-loop wheel drift and PID loops through kinematics,
+            Kalman/particle filters, SLAM, C-space planning, contact dynamics,
+            and sim-to-real RL.
           </p>
+          <div className="mt-4 flex flex-wrap gap-4 text-sm font-semibold">
+            <Link
+              href="/glossary"
+              className="text-accent-dark hover:underline"
+            >
+              Browse the Robotics Glossary →
+            </Link>
+            <Link href="/" className="text-muted hover:text-foreground">
+              Back to all chapters
+            </Link>
+          </div>
         </div>
       )}
 

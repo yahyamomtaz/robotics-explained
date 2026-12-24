@@ -1,0 +1,58 @@
+import {
+  ForwardArmBuilder,
+  InverseKinematicsTug,
+  RedundantArmReach,
+} from "./widgets";
+
+If you chain rigid transforms from Chapter 3 along a sequence of motorized joints, computing where a robot arm's hand ends up is straightforward: given joint angles $(\theta_1, \theta_2, \theta_3)$, multiply the link transforms from base to wrist. That mapping is **forward kinematics (FK)**—a clean, deterministic function with one exact output for every input.
+
+Try sweeping the three joints below to map out the arm's reachable **workspace**.
+
+<ForwardArmBuilder />
+
+For a planar arm with link lengths $L_1, L_2, \dots, L_n$, the hand position is simply a sum of cosines and sines of cumulative joint angles:
+
+$$
+x_e = \sum_{i=1}^{n} L_i \cos\!\left(\sum_{j=1}^{i} \theta_j\right), \qquad
+y_e = \sum_{i=1}^{n} L_i \sin\!\left(\sum_{j=1}^{i} \theta_j\right)
+$$
+
+## Why going backwards is hard: Inverse kinematics (IK)
+
+In real tasks, nobody wants to type joint angles. You know where the coffee mug sits—$(x_{\text{target}}, y_{\text{target}})$—and you need the joint angles that put the hand there.
+
+Inverting `angles → handPosition` (**inverse kinematics**) breaks three software intuitions at once:
+
+1. **Unreachable targets**: Outside the outer ring ($r > L_1 + L_2$) or inside the inner dead zone ($r < |L_1 - L_2|$), *no* solution exists.
+2. **Multiple solutions**: Inside the workspace, a 2-link arm has two mirror-image postures (**elbow-down** and **elbow-up**) that place the hand on the exact same pixel.
+3. **Singularities**: When the arm stretches straight out ($\theta_2 = 0$) or folds back on itself ($\theta_2 = \pm\pi$), it loses the ability to move instantaneously along the radial direction.
+
+Drag the amber target below across the outer edge and through the center origin to feel all three.
+
+<InverseKinematicsTug />
+
+For arms with more than two or three joints, closed-form trigonometry quickly becomes intractable. Instead, robotics software differentiates forward kinematics into the **Jacobian matrix** $J(q)$—the local linear map from small joint speeds $\dot{q}$ to hand velocity $\dot{x} = J(q)\,\dot{q}$—and steps iteratively toward the target.
+
+Near a singularity, $J J^T$ approaches zero determinant, so a naive inverse $J^T (J J^T)^{-1} e$ explodes into impossible joint speeds. Production IK solvers add a small diagonal stabilizer $\lambda^2 I$ called **damped least squares**:
+
+$$
+\Delta q = J^T \left(J J^T + \lambda^2 I\right)^{-1} e
+$$
+
+<KeyInsight title="Manipulability measures how close you are to a lock">
+For a 2-link arm, the Jacobian determinant is $L_1 L_2 \sin(\theta_2)$. When $\theta_2 = \pm 90^\circ$ the arm has peak **manipulability** and can push cleanly in any direction; when $\theta_2 \to 0^\circ$ manipulability collapses to zero.
+</KeyInsight>
+
+## Turning extra joints into a superpower: Redundancy & null space
+
+What happens when an arm has *more* joints (**degrees of freedom**) than the task requires—for instance, a 4-link arm reaching a 2D point?
+
+Now there are *infinitely many* valid postures that keep the hand glued to the exact same point. That family of internal self-motions is the **null space** of the Jacobian. By projecting a secondary goal (such as pushing elbows away from an obstacle) through $(I - J^+ J)$, the arm dodges obstacles *without moving its hand*.
+
+Drag the obstacle into the middle links below to watch null-space avoidance in action.
+
+<RedundantArmReach />
+
+<SimBoundary>
+Pure kinematics treats links as massless sticks that can spin freely $360^\circ$ and pass through one another. Physical robot arms enforce hard joint-angle stops, velocity and torque ceilings, cable-wrap limits, and self-collision checks between brackets—all of which further shrink the usable workspace.
+</SimBoundary>

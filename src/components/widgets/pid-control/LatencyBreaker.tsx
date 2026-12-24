@@ -115,7 +115,7 @@ export default function LatencyBreaker() {
                 className={`min-h-8 rounded-md border px-2.5 text-xs font-medium transition-colors ${
                   params.latencyMs === ms
                     ? "border-accent bg-accent text-white"
-                    : "border-border bg-white text-muted hover:bg-surface hover:text-foreground"
+                    : "border-border bg-surface text-muted hover:border-foreground/25 hover:text-foreground"
                 }`}
               >
                 {ms} ms
@@ -179,11 +179,11 @@ export default function LatencyBreaker() {
                   y1={0}
                   x2={26}
                   y2={0}
-                  stroke="#1a1a2e"
+                  stroke="#e6ebf5"
                   strokeWidth={3.5}
                   strokeLinecap="round"
                 />
-                <rect x={-10} y={-5} width={20} height={10} rx={3} fill="#1a1a2e" />
+                <rect x={-10} y={-5} width={20} height={10} rx={3} fill="#e6ebf5" />
               </g>
 
               <text
@@ -191,7 +191,7 @@ export default function LatencyBreaker() {
                 y={SHAFT_H - 6}
                 textAnchor="middle"
                 fontSize={9.5}
-                fill="#6b7280"
+                fill="#94a3b8"
               >
                 Solid: real · Dashed: sensed
               </text>
@@ -199,7 +199,7 @@ export default function LatencyBreaker() {
           </div>
 
           {/* Altitude response plot */}
-          <div className="overflow-hidden rounded-lg border border-border bg-white">
+          <div className="overflow-hidden rounded-lg border border-border bg-surface">
             <svg
               viewBox={`0 0 ${PLOT_W} ${PLOT_H}`}
               className="block h-auto w-full"
@@ -211,7 +211,7 @@ export default function LatencyBreaker() {
                 y1={targetPlotY}
                 x2={PLOT_W - 14}
                 y2={targetPlotY}
-                stroke="#3b82f6"
+                stroke="#60a5fa"
                 strokeWidth={1.5}
                 strokeDasharray="5 4"
               />
@@ -222,7 +222,7 @@ export default function LatencyBreaker() {
                   y={mapAltY(alt, PLOT_H) + 3}
                   textAnchor="end"
                   fontSize={10}
-                  fill="#6b7280"
+                  fill="#94a3b8"
                 >
                   {alt}m
                 </text>
@@ -232,7 +232,7 @@ export default function LatencyBreaker() {
                 y1={14}
                 x2={34}
                 y2={PLOT_H - 22}
-                stroke="#e5e7eb"
+                stroke="#334155"
                 strokeWidth={1}
               />
               <line
@@ -240,14 +240,14 @@ export default function LatencyBreaker() {
                 y1={PLOT_H - 22}
                 x2={PLOT_W - 14}
                 y2={PLOT_H - 22}
-                stroke="#e5e7eb"
+                stroke="#334155"
                 strokeWidth={1}
               />
               {plotPoints && (
                 <polyline
                   points={plotPoints}
                   fill="none"
-                  stroke={unstable ? "#ef4444" : "#1a1a2e"}
+                  stroke={unstable ? "#f87171" : "#e6ebf5"}
                   strokeWidth={2}
                   strokeLinejoin="round"
                 />

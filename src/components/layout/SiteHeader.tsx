@@ -8,23 +8,31 @@ export function SiteHeader() {
           href="/"
           className="flex items-center gap-2.5 font-semibold tracking-tight text-foreground"
         >
-          <span className="text-lg">Learn Robotics Layer by Layer</span>
+          <span className="text-base sm:text-lg">
+            Learn Robotics Layer by Layer
+          </span>
         </Link>
         <nav
           aria-label="Primary"
-          className="ml-auto flex items-center gap-6 text-sm text-muted"
+          className="ml-auto flex items-center gap-5 text-sm text-muted"
         >
           <Link
-            href="/introduction"
+            href="/"
             className="whitespace-nowrap transition-colors hover:text-foreground"
           >
-            Introduction
+            Chapters
           </Link>
           <Link
-            href="/sense-think-act"
+            href="/glossary"
             className="whitespace-nowrap transition-colors hover:text-foreground"
           >
-            Chapter 1
+            Glossary
+          </Link>
+          <Link
+            href="/introduction"
+            className="hidden whitespace-nowrap transition-colors hover:text-foreground sm:inline"
+          >
+            Intro
           </Link>
         </nav>
       </div>

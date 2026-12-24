@@ -142,7 +142,7 @@ export default function TransformOrderLab() {
                 y1={0}
                 x2={toSvgX(gx)}
                 y2={SVG_H}
-                stroke={gx === 0 ? "#cbd5e1" : "#e5e7eb"}
+                stroke={gx === 0 ? "#334155" : "#1e293b"}
                 strokeWidth={gx === 0 ? 1.5 : 1}
               />
             ))}
@@ -153,7 +153,7 @@ export default function TransformOrderLab() {
                 y1={toSvgY(gy)}
                 x2={SVG_W}
                 y2={toSvgY(gy)}
-                stroke={gy === 0 ? "#cbd5e1" : "#e5e7eb"}
+                stroke={gy === 0 ? "#334155" : "#1e293b"}
                 strokeWidth={gy === 0 ? 1.5 : 1}
               />
             ))}
@@ -163,7 +163,7 @@ export default function TransformOrderLab() {
               x={toSvgX(0) + 6}
               y={toSvgY(0) + 14}
               fontSize={10}
-              fill="#6b7280"
+              fill="#94a3b8"
               className="font-mono"
             >
               World (0, 0)
@@ -203,7 +203,7 @@ export default function TransformOrderLab() {
                   textAnchor="middle"
                   fontSize={9.5}
                   fontWeight={600}
-                  fill="#b45309"
+                  fill="#fbbf24"
                 >
                   Swapped order
                 </text>
@@ -270,7 +270,7 @@ export default function TransformOrderLab() {
                 width={26}
                 height={18}
                 rx={4}
-                fill="#1a1a2e"
+                fill="#e6ebf5"
               />
               <polygon points="9,-4 15,0 9,4" fill="#3b82f6" />
             </g>

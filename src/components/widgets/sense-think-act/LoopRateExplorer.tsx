@@ -155,7 +155,7 @@ export default function LoopRateExplorer() {
                 className={`min-h-8 rounded-md border px-2.5 text-xs font-medium transition-colors ${
                   params.controlHz === hz
                     ? "border-accent bg-accent text-white"
-                    : "border-border bg-white text-muted hover:bg-surface hover:text-foreground"
+                    : "border-border bg-surface text-muted hover:border-foreground/25 hover:text-foreground"
                 }`}
               >
                 {hz} Hz
@@ -173,16 +173,16 @@ export default function LoopRateExplorer() {
           >
             <polygon
               points={corridorPolygon}
-              fill="#e5e7eb"
-              opacity={0.65}
-              stroke="#d1d5db"
+              fill="#1e293b"
+              opacity={0.75}
+              stroke="#334155"
               strokeWidth={1}
             />
 
             <polyline
               points={centerPoints}
               fill="none"
-              stroke="#3b82f6"
+              stroke="#60a5fa"
               strokeWidth={1.75}
               strokeDasharray="6 4"
             />
@@ -192,7 +192,7 @@ export default function LoopRateExplorer() {
               y1={16}
               x2={toSvgX(TRACK_LENGTH)}
               y2={SVG_H - 16}
-              stroke="#1d4ed8"
+              stroke="#60a5fa"
               strokeWidth={1.75}
               strokeDasharray="3 3"
             />
@@ -202,7 +202,7 @@ export default function LoopRateExplorer() {
               textAnchor="end"
               fontSize={10}
               fontWeight={600}
-              fill="#1d4ed8"
+              fill="#93c5fd"
             >
               Finish
             </text>
@@ -211,7 +211,7 @@ export default function LoopRateExplorer() {
               <polyline
                 points={trailPoints}
                 fill="none"
-                stroke={state.crashed ? "#ef4444" : "#1a1a2e"}
+                stroke={state.crashed ? "#f87171" : "#e6ebf5"}
                 strokeWidth={2.5}
                 strokeLinecap="round"
               />
@@ -223,8 +223,8 @@ export default function LoopRateExplorer() {
                 cx={toSvgX(pt.x)}
                 cy={toSvgY(pt.y)}
                 r={params.controlHz <= 12 ? 3.5 : 2}
-                fill="#f59e0b"
-                stroke="#ffffff"
+                fill="#fbbf24"
+                stroke="#0f141f"
                 strokeWidth={0.75}
               />
             ))}
@@ -234,8 +234,8 @@ export default function LoopRateExplorer() {
             >
               <polygon
                 points="11,0 -8,-7 -5,0 -8,7"
-                fill={state.crashed ? "#ef4444" : "#3b82f6"}
-                stroke="#ffffff"
+                fill={state.crashed ? "#f87171" : "#60a5fa"}
+                stroke="#0f141f"
                 strokeWidth={1}
               />
             </g>

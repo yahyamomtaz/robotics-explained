@@ -186,7 +186,7 @@ export function PlaybackBar({
           onClick={onToggleRun}
           className={`inline-flex min-h-8 items-center rounded-md px-3.5 py-1.5 text-xs font-semibold text-white transition-colors ${
             running
-              ? "bg-foreground/80 hover:bg-foreground"
+              ? "bg-slate-600 hover:bg-slate-500"
               : "bg-accent hover:bg-accent-dark"
           }`}
         >
@@ -195,7 +195,7 @@ export function PlaybackBar({
         <button
           type="button"
           onClick={onReset}
-          className="inline-flex min-h-8 items-center rounded-md border border-border bg-white px-3 py-1.5 text-xs font-medium text-muted transition-colors hover:bg-surface hover:text-foreground"
+          className="inline-flex min-h-8 items-center rounded-md border border-border bg-surface px-3 py-1.5 text-xs font-medium text-muted transition-colors hover:border-foreground/25 hover:text-foreground"
         >
           Reset
         </button>

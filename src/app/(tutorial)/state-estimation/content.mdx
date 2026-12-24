@@ -1,0 +1,44 @@
+import { KalmanFusionSandbox, HallwayParticleFilter } from "./widgets";
+
+In Chapter 5, we saw that wheel odometry drifts while position beacons jitter. If you store a robot's location as a single pair of floats `(x, y)`, you throw away the most useful piece of information you have: **how confident you are in each source**.
+
+Modern robotics replaces a point estimate with a **belief**—a probability distribution over possible states—and runs an endless two-step recursion:
+
+1. **Predict**: Advance the belief forward using your motion **model** (odometry or commands). Because motion is uncertain, the belief *widens*.
+2. **Update**: Multiply the predicted belief by the likelihood of a fresh sensor reading. New information *shrinks* the belief back down.
+
+## Fusing two noisy sensors: The Kalman filter
+
+When both motion noise and sensor noise can be approximated as bell curves (Gaussians), the **Kalman filter** computes the exact mathematically optimal fusion weight—the **Kalman gain** $K$:
+
+$$
+K = \frac{P_{\text{pred}}}{P_{\text{pred}} + R}, \qquad
+\mu_{\text{post}} = \mu_{\text{pred}} + K\,(z - \mu_{\text{pred}}), \qquad
+P_{\text{post}} = (1 - K)\,P_{\text{pred}}
+$$
+
+Here $P_{\text{pred}}$ is the variance of your motion prediction and $R$ is the variance of the sensor. Notice the consequence: $(1 - K) P_{\text{pred}} = \frac{P_{\text{pred}} R}{P_{\text{pred}} + R}$, which is **always strictly smaller than both $P_{\text{pred}}$ and $R$**. Combining two inaccurate sensors yields a tighter estimate than either one alone.
+
+Step through the cycle yourself below.
+
+<KalmanFusionSandbox />
+
+<KeyInsight title="Kalman gain is an automatic trust slider">
+If your beacon is noisy (large $R$), $K \to 0$ and the filter trusts its motion prediction. If you drove blind for a long stretch (large $P_{\text{pred}}$), $K \to 1$ and the filter snaps straight toward the new beacon measurement.
+</KeyInsight>
+
+## When one bell curve fails: Particle filters
+
+A Kalman filter assumes your belief has a single peak. Now imagine turning a robot on inside a long corridor with **three identical doors**—the classic **kidnapped robot problem**.
+
+If the robot's sensor sees a door, a single Gaussian cannot express "I am at 4 m, or 9 m, or 16 m"—averaging those three locations puts the mean at 9.7 m in an empty stretch of hallway!
+
+A **particle filter** (Monte Carlo localization) solves multi-modal uncertainty with brute-force simplicity: scatter hundreds of candidate poses (**particles**) across the map. On every step, move every particle by odometry plus noise, score each particle against the sensor reading, and resample so high-likelihood hypotheses survive while impossible ones die off.
+
+Try breaking the symmetry of the corridor below.
+
+<HallwayParticleFilter />
+
+<SimBoundary>
+In real 2D and 3D robots, motion is non-linear (rotations involve $\sin\theta$ and $\cos\theta$), so production stacks use Extended or Unscented Kalman Filters (EKF/UKF) or factor-graph smoothers. Particle filters scale well in 2D planar localization (such as ROS AMCL), yet suffer from the curse of dimensionality in high-DOF spaces and can collapse if a robot is abruptly moved without injecting fresh random particles.
+</SimBoundary>

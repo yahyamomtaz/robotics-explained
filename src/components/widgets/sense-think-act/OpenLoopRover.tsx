@@ -139,14 +139,14 @@ export default function OpenLoopRover() {
                   y1={0}
                   x2={toSvgX(gx)}
                   y2={SVG_H}
-                  stroke="#e5e7eb"
+                  stroke="#1e293b"
                   strokeWidth={1}
                 />
                 <text
                   x={toSvgX(gx) + 3}
                   y={SVG_H - 6}
                   fontSize={10}
-                  fill="#9ca3af"
+                  fill="#64748b"
                 >
                   {gx}m
                 </text>
@@ -157,7 +157,7 @@ export default function OpenLoopRover() {
               y1={toSvgY(0)}
               x2={SVG_W}
               y2={toSvgY(0)}
-              stroke="#d1d5db"
+              stroke="#334155"
               strokeWidth={1}
               strokeDasharray="4 4"
             />
@@ -169,8 +169,8 @@ export default function OpenLoopRover() {
                   y={0}
                   width={toSvgX(3.35) - toSvgX(2.7)}
                   height={SVG_H}
-                  fill="#fef3c7"
-                  opacity={0.75}
+                  fill="#f59e0b"
+                  opacity={0.14}
                 />
                 <text
                   x={toSvgX(3.02)}
@@ -178,7 +178,7 @@ export default function OpenLoopRover() {
                   textAnchor="middle"
                   fontSize={10}
                   fontWeight={600}
-                  fill="#b45309"
+                  fill="#fbbf24"
                 >
                   Floor seam
                 </text>
@@ -205,8 +205,9 @@ export default function OpenLoopRover() {
               cx={toSvgX(ROVER_TARGET.x)}
               cy={toSvgY(ROVER_TARGET.y)}
               r={padRadiusPx}
-              fill={onPad && state.done ? "#d1fae5" : "#eff6ff"}
-              stroke={onPad && state.done ? "#10b981" : "#3b82f6"}
+              fill={onPad && state.done ? "#10b981" : "#3b82f6"}
+              fillOpacity={0.14}
+              stroke={onPad && state.done ? "#34d399" : "#60a5fa"}
               strokeWidth={1.75}
               strokeDasharray="5 3"
             />
@@ -214,7 +215,7 @@ export default function OpenLoopRover() {
               cx={toSvgX(ROVER_TARGET.x)}
               cy={toSvgY(ROVER_TARGET.y)}
               r={3}
-              fill={onPad && state.done ? "#10b981" : "#3b82f6"}
+              fill={onPad && state.done ? "#34d399" : "#60a5fa"}
             />
             <text
               x={toSvgX(ROVER_TARGET.x)}
@@ -222,7 +223,7 @@ export default function OpenLoopRover() {
               textAnchor="middle"
               fontSize={11}
               fontWeight={600}
-              fill="#1d4ed8"
+              fill="#93c5fd"
             >
               Target (7.8 m)
             </text>
@@ -247,10 +248,10 @@ export default function OpenLoopRover() {
                 width={28}
                 height={20}
                 rx={4}
-                fill="#1a1a2e"
+                fill="#e6ebf5"
               />
-              <rect x={-10} y={-13} width={16} height={3} rx={1} fill="#6b7280" />
-              <rect x={-10} y={10} width={16} height={3} rx={1} fill="#6b7280" />
+              <rect x={-10} y={-13} width={16} height={3} rx={1} fill="#94a3b8" />
+              <rect x={-10} y={10} width={16} height={3} rx={1} fill="#94a3b8" />
               <polygon points="10,-5 17,0 10,5" fill="#3b82f6" />
             </g>
           </svg>

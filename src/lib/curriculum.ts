@@ -64,6 +64,7 @@ export const chapters: Chapter[] = [
     prerequisites: [3],
     description:
       "Forward kinematics is one clean chain; inverse kinematics exposes unreachable workspaces, multiple valid postures, and singularities.",
+    ready: true,
   },
   {
     id: 5,
@@ -74,6 +75,7 @@ export const chapters: Chapter[] = [
     prerequisites: [1, 3],
     description:
       "Distinguish random jitter from systematic bias, watch IMU dead reckoning drift quadratically, and see why moving averages introduce lag.",
+    ready: true,
   },
   {
     id: 6,
@@ -84,6 +86,7 @@ export const chapters: Chapter[] = [
     prerequisites: [5],
     description:
       "Treat robot position as a probability distribution. Fuse two noisy sensors into a tighter estimate with predict-update recursion.",
+    ready: true,
   },
   {
     id: 7,
@@ -94,6 +97,7 @@ export const chapters: Chapter[] = [
     prerequisites: [3, 6],
     description:
       "Turn noisy LiDAR scans into log-odds occupancy grids and watch loop closure relax a drifting trajectory into a consistent map.",
+    ready: true,
   },
   {
     id: 8,
@@ -104,6 +108,7 @@ export const chapters: Chapter[] = [
     prerequisites: [4, 7],
     description:
       "Map physical obstacles into Configuration Space so a robot shrinks to a point, then compare grid search against sampling-based RRT*.",
+    ready: true,
   },
   {
     id: 9,
@@ -114,6 +119,7 @@ export const chapters: Chapter[] = [
     prerequisites: [2, 4],
     description:
       "Move from geometry to forces. Add gravity compensation under payload mass and explore friction cones in robotic grasping.",
+    ready: true,
   },
   {
     id: 10,
@@ -124,6 +130,19 @@ export const chapters: Chapter[] = [
     prerequisites: [2, 5, 9],
     description:
       "See why policies overfit clean simulators, how reward shaping fails, and how domain randomization bridges simulation to physical hardware.",
+    ready: true,
+  },
+  {
+    id: 11,
+    slug: "glossary",
+    title: "Robotics Glossary",
+    searchTitle: "Robotics Glossary for Software Engineers",
+    subtitle: "Every core term from Chapters 1–10 in one place",
+    prerequisites: [],
+    description:
+      "Searchable definitions of every core robotics concept in this guide, with software-vs-robotics disambiguation notes and chapter backlinks.",
+    section: "appendix",
+    ready: true,
   },
 ];
 
@@ -139,12 +158,22 @@ export function getMainChapters(): Chapter[] {
   return chapters.filter((c) => !c.section);
 }
 
+export function getAppendixChapters(): Chapter[] {
+  return chapters.filter((c) => c.section === "appendix");
+}
+
+export function getAppendixLabel(chapter: Chapter): string {
+  const idx = getAppendixChapters().findIndex((c) => c.id === chapter.id);
+  return `A${idx + 1}`;
+}
+
 export function getReadyChapters(): Chapter[] {
   return chapters.filter((c) => c.ready);
 }
 
 export function getChapterRefLabel(chapter: Chapter): string {
   if (chapter.section === "intro") return chapter.title;
+  if (chapter.section === "appendix") return `Appendix ${getAppendixLabel(chapter)}`;
   const idx = getMainChapters().findIndex((c) => c.id === chapter.id);
   return idx === -1 ? chapter.title : `Chapter ${idx + 1}`;
 }

@@ -1,0 +1,39 @@
+import { TorqueAndGravityArm, FrictionConeGrasp } from "./widgets";
+
+In Chapter 4 and Chapter 8, our robot arms obeyed joint angles instantaneously—as if links weighed nothing and motors had infinite strength.
+
+Real motors do not command angles; they command **torque** ($\tau$). Turning torque into motion requires **dynamics**: accounting for link mass, rotational inertia $M(q)$, velocity-dependent Coriolis forces $C(q, \dot{q})\dot{q}$, and gravity $g(q)$:
+
+$$
+M(q)\ddot{q} + C(q, \dot{q})\dot{q} + g(q) = \tau
+$$
+
+## Gravity compensation: Knowing your own weight
+
+When a horizontal arm lifts a $2.5\text{ kg}$ payload, gravity exerts a huge downward torque at the shoulder. A naive PD position controller only pushes back *after* the arm has already sagged far below its target.
+
+If your software knows the arm's kinematic geometry and mass, you can compute $g(q)$ upfront and add it directly to the motor command ($\tau = \tau_{\text{PD}} + g(q)$). That feedforward term—**gravity compensation**—cancels weight before any sag occurs, freeing the feedback controller to handle small errors cleanly.
+
+Test heavy payloads and real motor torque limits below.
+
+<TorqueAndGravityArm />
+
+## Why folding laundry is harder than chess: Contact & friction cones
+
+Controlling an arm moving through empty air is smooth and differentiable. The moment fingers **touch** an object, physics turns discontinuous: normal forces can only push (never pull), and sideways static friction holds only as long as the tangential force stays inside the **Coulomb friction cone**:
+
+$$
+|F_t| \le \mu\,F_n
+$$
+
+The ratio $\mu$ defines the half-angle $\arctan(\mu)$ of the green cones drawn at each fingertip below. Even when total upward friction ($2\mu F_n$) exceeds the block's weight ($mg$), pinching slightly off-center from the block's **center of mass (CoM)** creates a gravitational lever arm that twists the block right out of the gripper.
+
+<FrictionConeGrasp />
+
+<KeyInsight title="Moravec's paradox in two inequalities">
+Computers mastered chess decades before they could reliably unload a dishwasher because contact physics packs huge sensitivity into tiny physical uncertainties: a 10% change in surface oil ($\mu$) or a 2 cm misestimate of an object's center of mass flips a clean lift into a slip or tumble.
+</KeyInsight>
+
+<SimBoundary>
+Rigid-body friction cones approximate contact at idealized points with constant $\mu$. Real robotic manipulation deals with deformable rubber pads, soft or cloth objects, rolling contact, and micro-slip—areas where tactile fingertip sensors, compliant joints, and learned policies (Chapter 10) increasingly complement analytical physics models.
+</SimBoundary>

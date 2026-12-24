@@ -2,24 +2,25 @@
 @plugin "@tailwindcss/typography";
 
 @theme inline {
-  --color-background: #ffffff;
-  --color-foreground: #1a1a2e;
-  --color-muted: #6b7280;
-  --color-border: #e5e7eb;
+  --color-background: #0b0e14;
+  --color-foreground: #e6ebf5;
+  --color-muted: #94a3b8;
+  --color-border: #222b3b;
   --color-accent: #3b82f6;
-  --color-accent-dark: #2563eb;
-  --color-surface: #f9fafb;
-  --color-widget-bg: #ffffff;
-  --color-widget-border: #e2e8f0;
-  --color-success: #10b981;
-  --color-warning: #f59e0b;
-  --color-error: #ef4444;
+  --color-accent-dark: #60a5fa;
+  --color-surface: #131926;
+  --color-widget-bg: #0f141f;
+  --color-widget-border: #232d40;
+  --color-success: #34d399;
+  --color-warning: #fbbf24;
+  --color-error: #f87171;
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
   --font-serif: "Georgia", "Times New Roman", serif;
 }
 
 html {
+  color-scheme: dark;
   scroll-behavior: smooth;
 }
 
@@ -31,8 +32,22 @@ body {
 
 /* Typography overrides for MDX prose */
 .prose {
-  --tw-prose-body: var(--color-foreground);
-  --tw-prose-headings: var(--color-foreground);
+  --tw-prose-body: #cbd5e1;
+  --tw-prose-headings: #f1f5f9;
+  --tw-prose-lead: #94a3b8;
+  --tw-prose-links: #60a5fa;
+  --tw-prose-bold: #f8fafc;
+  --tw-prose-counters: #94a3b8;
+  --tw-prose-bullets: #64748b;
+  --tw-prose-hr: #222b3b;
+  --tw-prose-quotes: #e2e8f0;
+  --tw-prose-quote-borders: #334155;
+  --tw-prose-captions: #94a3b8;
+  --tw-prose-code: #e6ebf5;
+  --tw-prose-pre-code: #e2e8f0;
+  --tw-prose-pre-bg: #131926;
+  --tw-prose-th-borders: #334155;
+  --tw-prose-td-borders: #1e2636;
   max-width: 72ch;
 }
 
@@ -61,6 +76,7 @@ body {
   font-family: var(--font-mono);
   font-size: 0.875em;
   background: var(--color-surface);
+  color: #e6ebf5;
   padding: 0.15em 0.35em;
   border-radius: 0.25rem;
   border: 1px solid var(--color-border);
@@ -94,12 +110,13 @@ body {
   background: var(--color-widget-bg);
   border: 1px solid var(--color-widget-border);
   border-radius: 0.75rem;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06), 0 1px 2px rgba(0, 0, 0, 0.04);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
   overflow: hidden;
 }
 
 .widget-container:hover {
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.06), 0 2px 4px rgba(0, 0, 0, 0.04);
+  border-color: #2f3c55;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45);
 }
 
 /* Below lg: bleed to viewport edges so widgets can use full screen width. */

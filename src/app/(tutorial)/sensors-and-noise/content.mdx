@@ -1,0 +1,42 @@
+import { DeadReckoningDrift, NoiseVsBiasLab } from "./widgets";
+
+In Chapters 1 through 4, every playground handed your code the exact true state $(x, y, \theta)$. Real robots never receive exact state—they only read imperfect sensors.
+
+Software engineers often assume sensor noise is just random fuzz you can clean up with a rolling average. Physical sensors fail in two completely different ways, and confusing them ruins localization pipelines:
+
+- **Zero-mean random noise (jitter)**: bounces above and below truth on each reading, yet averages near zero over time.
+- **Systematic bias**: a small constant offset (from uncalibrated wheel radius, temperature drift, or misaligned MEMS axes) that *never* cancels out.
+
+## Why integrating tiny biases blows up: Dead reckoning
+
+Wheel encoders measure incremental travel ($\Delta s$) and gyroscopes measure angular rate ($\omega$). Estimating pose by summing those rates over time is called **dead reckoning**.
+
+Watch what happens when a rover drives one clean $4\text{ m} \times 4\text{ m}$ square back to its starting point under a tiny gyro bias of $+1.8^\circ/\text{s}$.
+
+<DeadReckoningDrift />
+
+Even worse than integrating velocity once is integrating **acceleration twice**. A smartphone-grade MEMS accelerometer sitting completely still on a desk with a tiny constant bias of $b = 0.05\,\text{m/s}^2$ accumulates position error quadratically:
+
+$$
+\Delta x(t) = \frac{1}{2}\,b\,t^2
+$$
+
+After just $60\text{ seconds}$, $\frac{1}{2}(0.05)(60^2) = 90\text{ meters}$. That is why you cannot track a drone or robot indoors by double-integrating an IMU alone.
+
+## Why a moving average is not enough
+
+External absolute sensors—like GPS, ultra-wideband (UWB) beacons, or visual tags—do **not** drift over time, yet they jump around sample-to-sample and drop out intermittently.
+
+What if you try smoothing a noisy position beacon with a classic moving average? Compare all three signals below across a maneuver with sharp turns.
+
+<NoiseVsBiasLab />
+
+<KeyInsight title="Complementary error profiles">
+Relative sensors (encoders, IMUs) are **smooth short-term** and track sudden turns instantly, yet **drift unboundedly long-term**. Absolute sensors (beacons, GPS, landmarks) are **noisy short-term**, yet stay **anchored long-term**. A moving average cannot fix either weakness without adding lag—you need a probabilistic filter that fuses both **models** together.
+</KeyInsight>
+
+That sets up **Chapter 6: State Estimation**, where we stop representing position as a single float and start tracking a probability distribution.
+
+<SimBoundary>
+Our playgrounds sample independent Gaussian noise and constant bias. Physical sensors also suffer from temperature-dependent bias drift (random walk), vibration coupling from spinning motors, multipath GPS reflections off buildings, and magnetic interference near steel structures—all of which make careful **calibration** and outlier rejection mandatory on hardware.
+</SimBoundary>
