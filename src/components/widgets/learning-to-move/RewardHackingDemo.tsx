@@ -201,8 +201,8 @@ export default function RewardHackingDemo() {
   return (
     <WidgetContainer
       title="Reward Shaping & Reward Hacking Lab"
-      description="Tune the four reward weights for a 2D walker and see which emergent behavior maximizes the total score—RL always optimizes what you wrote, not what you meant."
-      prompt="Start on 'Speed only'—the optimizer chooses a Faceplant Lunger that dives forward fast and crashes. Try 'High survival' (freezes like a statue) and 'Free torque' (violent flailing) before tuning a genuine Balanced Walker."
+      description="Tune the four reward weights for a 2D walker and see which behavior scores highest. RL optimizes the formula you wrote, not what you meant."
+      prompt="Start on 'Speed only', where the optimizer picks a Faceplant Lunger that dives forward fast and crashes. Try 'High survival' (freezes in place) and 'Free torque' (wild flailing) before tuning a Balanced Walker."
       onReset={() => setWeights(DEFAULT_REWARD_WEIGHTS)}
       headerRight={
         <span

@@ -125,7 +125,7 @@ export default function KalmanFusionSandbox() {
     <WidgetContainer
       title="1D Kalman Filter: Predict–Update Fusion"
       description="Track a 1D cart with a Gaussian belief N(μ, σ²). Predict steps widen uncertainty; Update steps fuse a noisy beacon reading to shrink uncertainty below either source alone."
-      prompt="Tap Predict (Move) twice to watch the bell curve flatten and widen as motion noise accumulates. Then tap Update (Read Beacon)—notice the fused green curve becomes narrower than both the dashed prior and the amber sensor."
+      prompt="Tap Predict (Move) twice to watch the bell curve flatten and widen as motion noise builds up. Then tap Update (Read Beacon) and notice that the fused green curve is narrower than both the dashed prior and the amber sensor."
       onReset={handleReset}
       headerRight={
         <span className="rounded-full bg-surface px-2.5 py-0.5 font-mono text-[11px] font-semibold text-foreground ring-1 ring-inset ring-border">

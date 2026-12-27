@@ -77,7 +77,7 @@ export default function GridVsRRT() {
     <WidgetContainer
       title="Dijkstra vs. A* vs. RRT* Path Planners"
       description="Tap grid cells to paint or erase obstacles, then switch planners to compare how each explores space."
-      prompt="Switch between Dijkstra and A* on the U-Trap preset—both find the exact same shortest length, yet A* expands far fewer blue cells. Then switch to RRT* and tap Resample to see probabilistic tree exploration."
+      prompt="Switch between Dijkstra and A* on the U-Trap preset. Both find the same shortest path length, while A* expands far fewer blue cells. Then switch to RRT* and tap Resample to see random tree exploration."
       onReset={() => {
         setGrid(makePresetGrid("u-trap"));
         setAlgo("astar");

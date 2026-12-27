@@ -93,7 +93,7 @@ export default function BangBangChatter() {
   return (
     <WidgetContainer
       title="Bang-Bang Control & Chattering"
-      description="A binary closed-loop rule (full forward if behind, full reverse if ahead) rejects disturbances—but cannot settle cleanly."
+      description="A binary closed-loop rule (full forward if behind, full reverse if ahead) handles disturbances, but chatters around the target."
       prompt="Watch the cart overshoot and chatter around the target. Increase Sample Interval Δt or Mass to make chattering worse, then add a small Deadband and a Wind Force to see the trade-off."
       onReset={() => {
         setParams(DEFAULT_BANGBANG_PARAMS);

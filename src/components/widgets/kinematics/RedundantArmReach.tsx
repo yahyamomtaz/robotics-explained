@@ -94,7 +94,7 @@ export default function RedundantArmReach() {
     <WidgetContainer
       title="Redundant 4-Link Arm & Null-Space Motion"
       description="4 joints reaching a 2D point leave 2 extra degrees of freedom. Drag the red obstacle into the elbow and watch the arm reconfigure without moving its hand."
-      prompt="Drag the red obstacle up and down through the middle links while Null-Space Avoidance is ON—the hand stays locked on the green target while the elbow dodges. Toggle avoidance OFF to see the links collide."
+      prompt="Drag the red obstacle up and down through the middle links while Null-Space Avoidance is ON. The hand stays fixed on the green target while the elbow dodges. Toggle avoidance OFF to see the links collide."
       onReset={() => {
         setObstacle({ x: 1.25, y: 0.25, r: 0.42 });
         setAvoidObstacle(true);

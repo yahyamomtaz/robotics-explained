@@ -64,9 +64,9 @@ export function ChapterNav({ slug }: ChapterNavProps) {
             You&apos;ve completed Learn Robotics Layer by Layer
           </h2>
           <p className="mt-1.5 text-sm text-muted">
-            From open-loop wheel drift and PID loops through kinematics,
-            Kalman/particle filters, SLAM, C-space planning, contact dynamics,
-            and sim-to-real RL.
+            You have worked through open-loop wheel drift, PID loops,
+            kinematics, Kalman and particle filters, SLAM, C-space planning,
+            contact dynamics, and sim-to-real RL.
           </p>
           <div className="mt-4 flex flex-wrap gap-4 text-sm font-semibold">
             <Link

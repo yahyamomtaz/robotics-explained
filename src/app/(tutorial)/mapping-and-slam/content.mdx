@@ -1,42 +1,40 @@
 import { OccupancyGridPainter, LoopClosureSnap } from "./widgets";
 
-In Chapter 6, our particle filter localized a robot inside a hallway *because we already owned the map of the doors*. What if you drop a robot into an unmapped warehouse?
+In Chapter 6, the particle filter localized the robot because it already had a map of the doors. Dropping a robot into an unmapped warehouse creates a circular dependency called **Simultaneous Localization and Mapping (SLAM)**: you need a map to localize without drifting, and you need accurate poses to stitch sensor scans into a map.
 
-Now you hit a circular dependency called **Simultaneous Localization and Mapping (SLAM)**: you need an accurate map to localize without drifting, yet you need accurate poses to stitch your sensor scans into a clean map.
+## Turning laser rays into a map: Log-odds occupancy grids
 
-## Turning raw laser rays into a map: Log-odds occupancy grids
+Even when poses are known, appending raw LiDAR hit points to an array produces a noisy list of dots. Instead, 2D mobile robots divide the floor into an **occupancy grid** where each cell stores a probability $p \in [0, 1]$ of holding an obstacle, starting at $p = 0.5$ (unknown).
 
-Even when poses are known, appending raw LiDAR hit coordinates into an array produces a noisy, fragile list of dots. Instead, 2D mobile robots divide the floor into cells—an **occupancy grid**—where every cell stores a probability $p \in [0, 1]$ of containing an obstacle (starting at $p = 0.5$, unknown).
-
-Updating probabilities directly via Bayes' rule requires repeated multiplication and normalization. Storing the **log-odds** $L = \ln\!\left(\frac{p}{1 - p}\right)$ turns every Bayesian update into simple addition:
+Updating raw probabilities with Bayes' rule requires repeated multiplication and normalization. Storing the log-odds $L = \ln\!\left(\frac{p}{1 - p}\right)$ turns each Bayesian update into addition:
 
 $$
 L_t(m_i) = L_{t-1}(m_i) + \begin{cases}
 L_{\text{occ}} > 0 & \text{if a laser ray stops in cell } i \\
-L_{\text{free}} < 0 & \text{if a laser ray passes cleanly through cell } i
+L_{\text{free}} < 0 & \text{if a laser ray passes through cell } i
 \end{cases}
 $$
 
-Drive the LiDAR rover around the hidden room below to watch log-odds carve out free corridors and sharpen solid walls.
+Drive the LiDAR rover around the hidden room below to watch log-odds clear open corridors and sharpen walls.
 
 <OccupancyGridPainter />
 
-## The SLAM breakthrough: Pose graphs and loop closure
+## Pose graphs and loop closure
 
-Now combine mapping with real, drifting odometry from Chapter 5. As the rover completes a single rectangular lap around a central island, tiny heading errors rotate every subsequent scan slightly further off truth. By the time the rover returns to its starting corner, the room has twisted into **doubled, blurry ghost walls**.
+Now combine mapping with the drifting odometry from Chapter 5. As the rover drives a rectangular lap around a central island, small heading errors rotate each later scan further off truth. By the time it returns to the starting corner, the room has twisted into doubled ghost walls.
 
-How does SLAM fix the past? Instead of freezing old poses forever, **graph-based SLAM** stores the robot's trajectory as a **pose graph**: nodes are past poses $(x_k, y_k, \theta_k)$, and edges are elastic spring constraints measured by odometry.
+Instead of locking past poses in place, graph-based SLAM stores the trajectory as a pose graph. Nodes hold past poses $(x_k, y_k, \theta_k)$, and edges act like elastic springs representing odometry measurements between them.
 
-When the robot recognizes a previously visited place (**loop closure**), it adds a tight constraint edge tying the last node back to Node 0—and relaxes the entire spring network backward across every intermediate pose.
+When the robot recognizes a place it visited earlier (**loop closure**), it adds a tight constraint edge from the last node back to Node 0 and relaxes the spring network backward across every intermediate pose.
 
-Trigger loop closure below and watch the doubled walls collapse into one clean room.
+Trigger loop closure below to watch the doubled walls snap back into one room.
 
 <LoopClosureSnap />
 
-<KeyInsight title="Loop closure fixes errors retroactively">
-Without loop closure, odometry drift is permanent. A single recognized landmark at the end of a lap supplies enough global geometry to redistribute accumulated error evenly across every pose along the entire trajectory.
+<KeyInsight title="Loop closure fixes past poses">
+Without loop closure, odometry drift stays baked into the map. Recognizing one earlier landmark at the end of a lap supplies global geometry that spreads the accumulated error evenly back across every pose on the path.
 </KeyInsight>
 
 <SimBoundary>
-Static 2D SLAM assumes walls never move and every laser reflection is solid. In real buildings, walking people leave ghost streaks across occupancy grids, glass doors let laser beams pass right through invisible barriers, and visually repetitive office corridors can trigger catastrophic **false-positive loop closures** that fold two separate hallways on top of each other.
+Static 2D SLAM assumes walls never move and every laser hit is solid. In real buildings, walking people leave streaks across occupancy grids, glass doors let laser beams pass through invisible barriers, and repetitive office corridors can trigger false-positive loop closures that fold two different hallways onto each other.
 </SimBoundary>

@@ -148,7 +148,7 @@ export default function GimbalLockPreview() {
     <WidgetContainer
       title="3D Euler Gimbal Lock Explorer"
       description="Three nested rings apply Z-Y-X Euler angles (Yaw → Pitch → Roll). Watch what happens to the outer Yaw axis and inner Roll axis as Pitch approaches 90°."
-      prompt="Tap 'Trigger Gimbal Lock (Pitch = 90°)', then drag Yaw and Roll back and forth. Both sliders now spin the craft around the exact same vertical axis—you lost an entire rotational degree of freedom."
+      prompt="Tap 'Trigger Gimbal Lock (Pitch = 90°)', then drag Yaw and Roll back and forth. Both sliders now spin the craft around the same vertical axis, leaving only two rotational degrees of freedom."
       onReset={() => {
         setYaw(20);
         setPitch(20);

@@ -22,7 +22,7 @@ export const glossaryEntries: GlossaryEntry[] = [
     term: "Bang-bang control",
     shortDef: "A binary closed-loop rule that switches abruptly between full forward and full reverse.",
     definition:
-      "The simplest closed-loop controller: command +u_max whenever error > deadband and −u_max whenever error < −deadband. It rejects disturbances without tuning gains, yet chatters around the setpoint whenever the plant has inertia.",
+      "The simplest closed-loop controller: command +u_max when error > deadband and −u_max when error < −deadband. It rejects disturbances without tuning gains, but chatters around the target whenever the plant has inertia.",
     chapterSlug: "sense-think-act",
   },
   {
@@ -30,7 +30,7 @@ export const glossaryEntries: GlossaryEntry[] = [
     term: "Belief distribution",
     shortDef: "A probability distribution over possible physical states of the robot.",
     definition:
-      "Rather than storing position as one exact float, probabilistic estimators track a belief—represented as a Gaussian N(μ, P) in a Kalman filter or as a weighted cloud of hypotheses in a particle filter.",
+      "Instead of storing position as one exact float, probabilistic estimators track a belief. A Kalman filter represents it as a Gaussian N(μ, P), while a particle filter represents it as a weighted cloud of hypotheses.",
     chapterSlug: "state-estimation",
   },
   {
@@ -62,9 +62,9 @@ export const glossaryEntries: GlossaryEntry[] = [
   {
     slug: "dead-reckoning",
     term: "Dead reckoning",
-    shortDef: "Estimating position purely by integrating incremental wheel or IMU motion.",
+    shortDef: "Estimating position by integrating incremental wheel or IMU motion.",
     definition:
-      "Tracking pose by summing relative velocity or acceleration measurements over time without external landmarks. Tiny constant biases integrate into unbounded linear or quadratic drift.",
+      "Tracking pose by summing relative velocity or acceleration readings over time without external landmarks. Small constant biases integrate into unbounded linear or quadratic drift.",
     chapterSlug: "sensors-and-noise",
   },
   {
@@ -72,7 +72,7 @@ export const glossaryEntries: GlossaryEntry[] = [
     term: "Domain randomization",
     shortDef: "Randomizing simulator physics during RL training so policies survive real hardware.",
     definition:
-      "Training a policy across wide randomized distributions of link mass, surface friction, sensor noise, and actuator delay. If real hardware lies inside that training envelope, the policy transfers without real-world fine-tuning.",
+      "Training a policy across randomized ranges of link mass, floor friction, sensor noise, and actuator delay. When physical hardware falls inside that range, the policy can transfer without real-world fine-tuning.",
     chapterSlug: "learning-to-move",
   },
   {
@@ -156,7 +156,7 @@ export const glossaryEntries: GlossaryEntry[] = [
     definition:
       "Combined sensor acquisition, serialization, compute, and motor delay inside a feedback loop. Latency injects phase lag that erodes phase margin and destabilizes responsive controllers.",
     csContrast:
-      "Unlike network round-trip latency where 120 ms feels fast to a human user, 120 ms inside a physical feedback loop can trigger violent oscillation.",
+      "In a web app, 120 ms of network latency feels fast. Inside a physical feedback loop, 120 ms can destabilize a tuned controller.",
     chapterSlug: "pid-control",
   },
   {
@@ -208,7 +208,7 @@ export const glossaryEntries: GlossaryEntry[] = [
     term: "Particle filter (Monte Carlo localization)",
     shortDef: "Representing a multi-modal belief with hundreds of weighted pose hypotheses.",
     definition:
-      "A non-parametric Bayesian filter that moves candidate poses by noisy odometry, weights them by sensor likelihood, and resamples so surviving clusters converge onto the true pose—even in symmetric environments.",
+      "A non-parametric Bayesian filter that moves candidate poses by noisy odometry, weights them by sensor likelihood, and resamples so surviving clusters converge on the true pose, even in symmetric hallways.",
     chapterSlug: "state-estimation",
   },
   {
@@ -224,7 +224,7 @@ export const glossaryEntries: GlossaryEntry[] = [
     term: "Policy",
     shortDef: "A function mapping observations or estimated state directly to actuator commands.",
     definition:
-      "Denoted π(a | o) in reinforcement learning and embodied AI—often a neural network trained in simulation or via imitation learning that outputs joint targets or velocities.",
+      "Written π(a | o) in reinforcement learning and robotics. Usually a neural network trained in simulation or from demonstrations that outputs joint targets or velocities.",
     csContrast:
       "Unlike IAM access-control or retry policies in backend software, a robotics policy is a continuous control mapping from sensors to actions.",
     chapterSlug: "learning-to-move",
@@ -232,9 +232,9 @@ export const glossaryEntries: GlossaryEntry[] = [
   {
     slug: "reward-hacking",
     term: "Reward hacking",
-    shortDef: "An RL policy exploiting unintended loopholes in a written reward function.",
+    shortDef: "An RL policy exploiting loopholes in a written reward function.",
     definition:
-      "When an optimizer maximizes the literal scalar reward formula without achieving the engineer's real intent—for example freezing in place to farm survival bonuses or lunging into a high-speed faceplant.",
+      "When an optimizer maximizes the literal reward formula without achieving the intended task, such as freezing in place to collect survival points or diving into a fast faceplant.",
     chapterSlug: "learning-to-move",
   },
   {

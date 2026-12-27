@@ -102,7 +102,7 @@ export default function OpenLoopRover() {
     <WidgetContainer
       title="Open-Loop Rover vs. Real Floor"
       description="Drive a 2D rover 7.0 meters onto the landing pad. Compare a timed open-loop script against closed-loop feedback."
-      prompt="Tap Run in Ideal Mode first—the rover parks cleanly. Then toggle Real Floor on and run the exact same command again. Finally, enable Close the Loop to see feedback recover on the same floor."
+      prompt="Tap Run in Ideal Mode first and watch the rover hit the pad. Then turn Real Floor on and run the same command again. Finally, enable Close the Loop to see feedback recover on the same floor."
       onReset={() => {
         setParams(DEFAULT_ROVER_PARAMS);
         setState(createInitialRoverState());

@@ -133,7 +133,7 @@ export default function CSpaceMirror() {
     <WidgetContainer
       title="Workspace vs. Configuration Space (C-Space)"
       description="Left: physical 2-link arm and circular obstacle. Right: every (θ₁, θ₂) joint-angle pair, where red regions mark collisions and the arm shrinks to a single blue dot."
-      prompt="Drag the amber circle in the left workspace and watch its bizarre curved shadow deform across the toroidal joint space on the right. Then tap any dark free point on the right to animate a collision-free arm path."
+      prompt="Drag the amber circle in the left workspace and watch its curved shadow warp across the toroidal joint space on the right. Tap any dark free cell on the right to animate a collision-free arm path."
       onReset={() => {
         setObstacle({ x: 1.15, y: 0.75, r: 0.44 });
         setAngles([-0.7, 0.5]);

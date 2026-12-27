@@ -20,7 +20,7 @@ export const learningPath: LearningPart[] = [
   {
     title: "Kinematics & estimation",
     promise:
-      "How robot arms solve reachability and how filtering turns noisy, drifting sensors into trustworthy beliefs.",
+      "How robot arms reach targets, and how filters turn noisy, drifting sensors into useful state estimates.",
     accent: "#8b5cf6",
     ink: "#c4b5fd",
     slugs: ["kinematics", "sensors-and-noise", "state-estimation"],
@@ -28,7 +28,7 @@ export const learningPath: LearningPart[] = [
   {
     title: "Mapping, planning & contact",
     promise:
-      "How robots build consistent maps, plan collision-free paths in joint space, and manipulate real physical objects.",
+      "How robots build maps, plan collision-free paths in joint space, and grasp physical objects.",
     accent: "#f59e0b",
     ink: "#fcd34d",
     slugs: ["mapping-and-slam", "path-planning", "dynamics-and-contact"],
@@ -36,7 +36,7 @@ export const learningPath: LearningPart[] = [
   {
     title: "Learning to move",
     promise:
-      "How policies learn directly in fast simulators and survive the jump onto physical hardware.",
+      "How learned policies train in fast simulators and transfer onto physical hardware.",
     accent: "#10b981",
     ink: "#6ee7b7",
     slugs: ["learning-to-move"],

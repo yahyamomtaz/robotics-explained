@@ -74,7 +74,7 @@ export default function LoopClosureSnap() {
     <WidgetContainer
       title="Pose-Graph Loop Closure Snap"
       description="The rover drives one full corridor lap around an island while wheel odometry drifts. Compare raw stitched LiDAR scans against pose-graph optimization."
-      prompt="Look at the doubled, skewed walls in Raw Odometry—the start and end poses disagree by over a meter. Tap 'Close Loop & Optimize' (or scrub the relaxation slider) to watch one recognized landmark snap the whole room straight."
+      prompt="Look at the doubled, skewed walls in Raw Odometry, where start and end poses disagree by over a meter. Tap 'Close Loop & Optimize' (or drag the relaxation slider) to watch one recognized landmark align the room."
       onReset={() => {
         setDriftSeverity(1.1);
         setRelaxBlend(0);

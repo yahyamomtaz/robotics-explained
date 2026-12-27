@@ -84,8 +84,8 @@ export default function DeadReckoningDrift() {
   return (
     <WidgetContainer
       title="Dead Reckoning Drift on a Closed Square Loop"
-      description="The rover drives a 4 m × 4 m square and returns cleanly to (0, 0). Compare ground truth (dashed) against integrated wheel + gyro odometry (solid)."
-      prompt="Set Gyro Bias to 0°/s and Wheel Scale Error to 0% to see clean tracking—then dial Gyro Bias up to just +2.0°/s. Notice how tiny heading errors compound on every side of the square."
+      description="The rover drives a 4 m × 4 m square and returns to (0, 0). Compare ground truth (dashed) against integrated wheel + gyro odometry (solid)."
+      prompt="Set Gyro Bias to 0°/s and Wheel Scale Error to 0% to see accurate tracking, then raise Gyro Bias to +2.0°/s. Small heading errors compound along every side of the square."
       onReset={() => {
         setParams(DEFAULT_SQUARE_ODOM_PARAMS);
         setProgress(1);

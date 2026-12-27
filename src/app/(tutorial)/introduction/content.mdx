@@ -1,18 +1,18 @@
-If you write software for a living, you have spent years inside a clean, deterministic world. When you assign `x = 2.0`, `x` becomes `2.0`. When a loop iterates over an array, no gust of wind nudges the loop counter off by three percent.
+In most software, variables stay where you put them. When you assign `x = 2.0`, `x` holds `2.0`. A loop counter does not drift off by three percent because a gust of wind hit the server.
 
-Physical robots do not get that luxury. Motors lag, wheels slip on dust, sensors drift, and time keeps moving while your code is busy computing.
+Physical robots work under different rules. Motors lag behind commands, wheels slip on dust, sensors drift over time, and the robot keeps moving while your code is still computing the next step.
 
-This guide bridges the gap between software engineering and physical robotics. You do not need a hardware kit, a mechanical engineering degree, or a working ROS 2 installation. Every concept is taught through interactive browser playgrounds designed for you to **tinker with and break**.
+This guide introduces robotics from a software engineering starting point. You do not need a hardware kit, a mechanical engineering background, or a ROS 2 setup. Every chapter uses interactive browser simulations that you can adjust and push until they fail.
 
 ## How to read each chapter
 
-1. **Start with the software assumption.** Each chapter begins with a concrete task that looks straightforward to solve with ordinary code.
-2. **Break the playground first.** Before reading the math, push sliders to extremes, toggle disturbances on, and watch where naive code fails.
-3. **Learn the math only when you need it.** Equations appear right after a failure mode so every symbol corresponds to something you just watched happen on screen.
+1. Start with the software assumption. Each chapter opens with a concrete task that looks easy to solve in code.
+2. Break the simulation first. Before reading the equations, push sliders to their limits, turn on disturbances, and watch how the naive approach fails.
+3. Read the math right after the failure. Each equation appears next to the behavior it explains, so every symbol ties back to something on screen.
 
 ## Shared vocabulary: software vs. robotics
 
-Several familiar programming words mean something narrower in robotics. Throughout this guide, we stick to one locked definition per concept:
+Several everyday programming terms mean something narrower in robotics. This guide uses one consistent definition for each:
 
 | Term | Usual software sense | Robotics sense in this guide |
 | --- | --- | --- |
@@ -23,7 +23,7 @@ Several familiar programming words mean something narrower in robotics. Througho
 | **Model** | A database schema or ML checkpoint | Mathematical equations describing how a robot moves or how a sensor measures the world |
 
 <SimBoundary title="What browser simulations can and cannot teach">
-Interactive browser simulations teach algorithmic structure, stability boundaries, coordinate geometry, and estimation trade-offs. They do **not** replace electrical safety, actuator sizing, mechanical tolerances, real-time firmware debugging, or hardware-in-the-loop testing. Every chapter ends with a note pointing out where its simplified model diverges from physical hardware.
+Browser simulations teach algorithm structure, stability limits, coordinate math, and estimation trade-offs. They do not replace electrical safety, actuator sizing, mechanical tolerances, real-time firmware debugging, or hardware-in-the-loop testing. Every chapter ends with a note showing where its simplified model stops matching physical hardware.
 </SimBoundary>
 
-Ready to see your first clean software command fall apart on a realistic floor? Continue to **Chapter 1: Sense, Think, Act**.
+Continue to Chapter 1: Sense, Think, Act to see how a timed driving script behaves on a real floor.

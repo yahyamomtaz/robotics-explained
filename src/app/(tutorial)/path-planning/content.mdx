@@ -1,10 +1,10 @@
 import { CSpaceMirror, GridVsRRT } from "./widgets";
 
-Every computer science student has written $A^*$ on a 2D pixel grid. Put a robot arm in front of a table, however, and pixel grids stop working immediately: a physical robot is not a single pixel—it has volume, links, and joints that can collide anywhere along its body.
+Many programmers have written $A^*$ on a 2D pixel grid. Put a robot arm in front of a table, however, and pixel grids stop working: a robot has volume, links, and joints that can hit an obstacle anywhere along its body.
 
-Robotics resolves this with a clean geometric reframing called **Configuration Space (C-space)**. Instead of moving a complex rigid body through physical obstacles, represent the entire robot's posture as a single point $q = (\theta_1, \theta_2, \dots, \theta_n)$ in joint space, and paint every configuration that causes *any* link to touch an obstacle as forbidden.
+Robotics handles this with **Configuration Space (C-space)**. Instead of moving a multi-link body through physical obstacles, represent the robot's full posture as one point $q = (\theta_1, \theta_2, \dots, \theta_n)$ in joint space. Mark every configuration where any link touches an obstacle as forbidden.
 
-Now the entire robot shrinks back down to a single moving dot—at the price of turning simple circles and boxes into wild, curved shapes wrapped across a torus (because $+\pi$ connects smoothly back to $-\pi$).
+That change shrinks the robot back down to a single moving dot. The trade-off is that simple circles and boxes turn into warped shapes wrapped across a torus, because $+\pi$ connects back to $-\pi$.
 
 Drag the circular obstacle below and watch its C-space shadow twist on the right.
 
@@ -12,20 +12,20 @@ Drag the circular obstacle below and watch its C-space shadow twist on the right
 
 ## Grid search versus sampling: The curse of dimensionality
 
-Once your problem lives in C-space, how do you find a collision-free path?
+Three common algorithms search for a collision-free path in C-space:
 
-- **Dijkstra** floods outward uniformly in every direction and guarantees the shortest grid path, yet wastes work exploring away from the goal.
-- **$A^*$** adds a heuristic $h(n)$ estimating remaining distance to the goal, steering search tightly toward the target while still guaranteeing optimality when $h$ never overestimates.
-- **RRT* (Rapidly-exploring Random Tree)** skips grids altogether. It samples random points in continuous space, grows branches toward free samples, and rewires nearby edges whenever a shorter route appears.
+- Dijkstra spreads outward in all directions and guarantees the shortest grid path, but wastes effort exploring away from the goal.
+- $A^*$ adds a heuristic $h(n)$ estimating remaining distance to the goal. It focuses the search toward the target and stays optimal as long as $h$ never overestimates.
+- RRT* (Rapidly-exploring Random Tree) skips grids. It samples random points in continuous space, grows branches toward free samples, and rewires nearby edges whenever it finds a shorter path.
 
 Compare all three planners on paintable mazes below.
 
 <GridVsRRT />
 
 <KeyInsight title="Why 6-DOF robot arms do not use A* grids">
-Discretizing a 2D room at 50 cells per axis takes $50^2 = 2{,}500$ cells—trivial for $A^*$. Discretizing a 6-joint industrial arm at 50 bins per joint requires $50^6 = 15.6\text{ billion}$ cells. Sampling-based planners like RRT* and PRM never build the full grid; they query collision checks only along sampled edges, scaling cleanly into high dimensions.
+Discretizing a 2D room at 50 cells per axis takes $50^2 = 2{,}500$ cells, which $A^*$ solves fast. Discretizing a 6-joint arm at 50 bins per joint takes $50^6 = 15.6\text{ billion}$ cells. Sampling planners like RRT* and PRM never build that full grid; they run collision checks only along sampled edges, which lets them scale into high dimensions.
 </KeyInsight>
 
 <SimBoundary>
-Pure geometric planners output collision-free curves without considering velocity limits, acceleration caps, or non-holonomic steering constraints (a car cannot slide sideways into a parallel parking spot). Production navigation stacks pair global geometric planning with local trajectory optimization (such as MPC or DWA) and continuous replanning when dynamic obstacles move into the path.
+Pure geometric planners return collision-free curves without checking velocity limits, acceleration caps, or non-holonomic steering constraints (a car cannot slide sideways into a parking spot). Production navigation stacks pair global geometric planning with local trajectory optimization (such as MPC or DWA) and replan continuously when moving obstacles enter the path.
 </SimBoundary>

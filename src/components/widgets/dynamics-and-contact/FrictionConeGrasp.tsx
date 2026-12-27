@@ -53,7 +53,7 @@ export default function FrictionConeGrasp() {
     <WidgetContainer
       title="Coulomb Friction Cones & Parallel Grasp"
       description="Two gripper pads pinch a rigid block with normal force Fn and friction coefficient μ. Gravity pulls at the Center of Mass (CoM)."
-      prompt="Start with a stable grasp, then lower Friction μ (like gripping wet glass) to watch the friction cones narrow until the block slips. Next restore μ and slide Grasp Offset away from the CoM—even strong friction lets gravity torque the block out of the fingers."
+      prompt="Start with a stable grasp, then lower Friction μ (like gripping wet glass) to watch the friction cones narrow until the block slips. Restore μ and slide Grasp Offset away from the CoM: even with strong friction, gravity twists the block out of the fingers."
       onReset={() => setParams(DEFAULT_GRASP_PARAMS)}
       headerRight={
         <span

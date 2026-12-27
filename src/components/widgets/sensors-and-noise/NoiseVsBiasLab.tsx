@@ -58,7 +58,7 @@ export default function NoiseVsBiasLab() {
     <WidgetContainer
       title="Noise vs. Bias & Moving-Average Lag"
       description="Compare a noisy-but-unbiased position beacon, a moving-average smoother, and a smooth-but-drifting integrated velocity encoder."
-      prompt="Drag Moving-Average Window up to 20 samples—the purple line gets silky smooth, yet falls badly behind the sharp turn at t = 5.5 s. Notice how the amber encoder tracks turns crisply while drifting steadily upward."
+      prompt="Drag Moving-Average Window up to 20 samples. The purple curve becomes smooth, but lags far behind the sharp turn at t = 5.5 s. Meanwhile, the amber encoder tracks turns right away while drifting upward."
       onReset={() => {
         setParams(DEFAULT_NOISE_VS_BIAS_PARAMS);
         setShowRaw(true);

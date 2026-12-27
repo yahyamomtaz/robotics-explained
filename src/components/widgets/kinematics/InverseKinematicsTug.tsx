@@ -115,7 +115,7 @@ export default function InverseKinematicsTug() {
     <WidgetContainer
       title="Inverse Kinematics Tug & Singularities"
       description="Drag or tap anywhere in the plane to pull the hand target. Compare analytical elbow-up/down solutions against iterative Jacobian IK."
-      prompt="Drag the target straight toward the outer dashed circle or across the center origin. Watch manipulability drop toward 0% (singularity)—then switch to Damped Jacobian IK and lower Damping λ to feel joint speeds spike."
+      prompt="Drag the target toward the outer dashed circle or across the center origin. Watch manipulability drop toward 0% (singularity), then switch to Damped Jacobian IK and lower Damping λ to see joint speeds spike."
       onReset={() => {
         setTarget({ x: 1.85, y: 0.95 });
         setMode("analytical");

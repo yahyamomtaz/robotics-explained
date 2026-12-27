@@ -19,9 +19,9 @@ export default function HomePage() {
           Learn Robotics Layer by Layer
         </h1>
         <p className="mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-muted">
-          A hands-on guide to how robots actually move, sense, and stay stable,
-          built for software engineers new to hardware. Every chapter is full of
-          widgets you can poke, drag, and break.
+          A hands-on guide to how robots move, sense, and stay stable, written
+          for software engineers new to hardware. Every chapter includes
+          interactive simulations you can adjust and push until they fail.
         </p>
         <div className="mt-6 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm text-muted">
           <span>
@@ -162,7 +162,7 @@ export default function HomePage() {
             What&apos;s coming next
           </h2>
           <p className="mt-1 text-sm text-muted">
-            {upcomingChapters.length} more chapters are planned—building from
+            {upcomingChapters.length} more chapters are planned, building from
             PID control and transforms up through SLAM, C-space planning, and
             sim-to-real reinforcement learning.
           </p>

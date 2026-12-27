@@ -97,7 +97,7 @@ export default function WindupTrap() {
     <WidgetContainer
       title="Integrator Windup & Anti-Windup Clamping"
       description="The drone is physically pinned at 1.1 m for the first 2.2 seconds while motors saturate at 22 N. Watch what happens to the accumulated I term when the clamp releases."
-      prompt="Tap Run with Anti-Windup OFF and watch the integral bar balloon while pinned—once released, the drone rockets past 4.5 m. Toggle Anti-Windup Clamping ON and run again."
+      prompt="Tap Run with Anti-Windup OFF and watch the integral bar grow while the drone is pinned. Once released, it shoots past 4.5 m. Toggle Anti-Windup Clamping ON and run again."
       onReset={() => resetWith(BASE_WINDUP_PARAMS, false)}
       headerRight={
         <span

@@ -106,7 +106,7 @@ export default function HallwayParticleFilter() {
     <WidgetContainer
       title="Kidnapped Robot: Hallway Particle Filter"
       description="The hallway has three identical doors at 4 m, 9 m, and 16 m (5 m gap, then 7 m gap). The robot starts at an unknown spot with only a door sensor."
-      prompt="Tap Sense Door first—particles split into 3 equal clusters because all three doors look identical. Now tap Drive +5 m Right: seeing a second door exactly 5 m later breaks the symmetry and collapses all particles onto 9 m."
+      prompt="Tap Sense Door first. Particles split into 3 equal clusters because all three doors look identical. Then tap Drive +5 m Right: seeing a second door 5 m later breaks the symmetry and collapses the particles onto 9 m."
       onReset={handleReset}
       headerRight={
         <span
@@ -289,7 +289,7 @@ export default function HallwayParticleFilter() {
 
         <ToggleControl
           label="Reveal True Robot Position"
-          description="Hide to experience what the robot's software actually sees"
+          description="Hide to see only what the robot's software observes"
           checked={revealTruth}
           onChange={setRevealTruth}
         />

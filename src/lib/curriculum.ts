@@ -18,7 +18,7 @@ export const chapters: Chapter[] = [
     subtitle: "How to use this guide",
     prerequisites: [],
     description:
-      "An interactive, first-principles robotics guide for software engineers new to physical hardware, control loops, kinematics, and noisy sensors.",
+      "An interactive robotics guide for software engineers new to hardware, control loops, kinematics, and noisy sensors.",
     ready: true,
     section: "intro",
   },
@@ -52,7 +52,7 @@ export const chapters: Chapter[] = [
     subtitle: "Why order matters in space",
     prerequisites: [1],
     description:
-      "Chain homogeneous transforms between world, chassis, camera, and gripper frames—and discover why matrix order bugs and gimbal lock happen.",
+      "Chain homogeneous transforms between world, chassis, camera, and gripper frames, and see why matrix order bugs and gimbal lock happen.",
     ready: true,
   },
   {
@@ -63,7 +63,7 @@ export const chapters: Chapter[] = [
     subtitle: "From joint angles to hand position and back",
     prerequisites: [3],
     description:
-      "Forward kinematics is one clean chain; inverse kinematics exposes unreachable workspaces, multiple valid postures, and singularities.",
+      "Forward kinematics chains transforms from base to hand. Inverse kinematics brings unreachable targets, multiple postures, and singularities.",
     ready: true,
   },
   {
@@ -93,7 +93,7 @@ export const chapters: Chapter[] = [
     slug: "mapping-and-slam",
     title: "Mapping and SLAM",
     searchTitle: "Occupancy Grids and SLAM, Explained Interactively",
-    subtitle: "Building a map while finding yourself in it",
+    subtitle: "Building a map while locating yourself in it",
     prerequisites: [3, 6],
     description:
       "Turn noisy LiDAR scans into log-odds occupancy grids and watch loop closure relax a drifting trajectory into a consistent map.",
@@ -129,7 +129,7 @@ export const chapters: Chapter[] = [
     subtitle: "Reinforcement learning and sim-to-real",
     prerequisites: [2, 5, 9],
     description:
-      "See why policies overfit clean simulators, how reward shaping fails, and how domain randomization bridges simulation to physical hardware.",
+      "See why policies overfit clean simulators, how reward functions get gamed, and how domain randomization helps policies survive real hardware.",
     ready: true,
   },
   {
@@ -137,10 +137,10 @@ export const chapters: Chapter[] = [
     slug: "glossary",
     title: "Robotics Glossary",
     searchTitle: "Robotics Glossary for Software Engineers",
-    subtitle: "Every core term from Chapters 1–10 in one place",
+    subtitle: "Core terms from Chapters 1–10 in one place",
     prerequisites: [],
     description:
-      "Searchable definitions of every core robotics concept in this guide, with software-vs-robotics disambiguation notes and chapter backlinks.",
+      "Searchable definitions of core robotics terms used in this guide, with notes comparing software and robotics meanings.",
     section: "appendix",
     ready: true,
   },

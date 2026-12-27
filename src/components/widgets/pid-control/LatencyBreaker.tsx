@@ -78,8 +78,8 @@ export default function LatencyBreaker() {
   return (
     <WidgetContainer
       title="Sensor Latency Breaker"
-      description="Fixed responsive PID gains (Kp = 36, Ki = 10, Kd = 11.5). Only the sensor delay buffer changes—the dashed ghost shows where the controller thinks the drone is."
-      prompt="Compare 0 ms (crisp landing) with 100 ms and 150 ms. Watch the dashed ghost lag behind the real drone, causing the derivative term to push in phase with velocity instead of damping it."
+      description="Fixed PID gains (Kp = 36, Ki = 10, Kd = 11.5) with only the sensor delay changing. The dashed ghost shows where the controller thinks the drone is."
+      prompt="Compare 0 ms with 100 ms and 150 ms. Watch the dashed ghost lag behind the real drone, making the derivative term push in phase with velocity instead of damping it."
       onReset={() => resetWithLatency(0)}
       headerRight={
         <span

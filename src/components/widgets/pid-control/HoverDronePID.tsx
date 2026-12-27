@@ -111,7 +111,7 @@ export default function HoverDronePID() {
     <WidgetContainer
       title="1D Hover Drone PID Playground"
       description="Tune Kp, Ki, and Kd to hold a 1 kg drone at 3.0 m altitude under gravity and wind gusts."
-      prompt="Start in P only and watch it bounce forever. Add Kd to damp the bounce—notice it now sags below 3.0 m because gravity needs steady upward thrust even at zero error. Add Ki to eliminate the sag, then push Wind Force to test disturbance rejection."
+      prompt="Start in P only and watch it bounce forever. Add Kd to damp the bounce, and notice it now sags below 3.0 m because gravity needs steady upward thrust even at zero error. Add Ki to remove the sag, then push Wind Force to test disturbance rejection."
       onReset={() =>
         resetWith({ ...DEFAULT_PID_DRONE_PARAMS, kp: 14, ki: 0, kd: 0 })
       }

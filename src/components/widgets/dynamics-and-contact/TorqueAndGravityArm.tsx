@@ -88,7 +88,7 @@ export default function TorqueAndGravityArm() {
     <WidgetContainer
       title="2-Link Arm Dynamics & Gravity Compensation"
       description="A physical 2-link arm with mass, inertia, gravity, and motor torque limits tries to hold the dashed horizontal target posture."
-      prompt="With Gravity Compensation OFF, increase Payload Mass to 2.5 kg—pure PD control sags heavily under weight. Toggle Gravity Compensation ON to cancel g(q) directly, then drag Max Torque down to 45 N·m to hit real actuator saturation."
+      prompt="With Gravity Compensation OFF, raise Payload Mass to 2.5 kg and watch pure PD control sag under the weight. Turn Gravity Compensation ON to cancel g(q) directly, then lower Max Torque to 45 N·m to hit actuator saturation."
       onReset={() => {
         setParams(DEFAULT_ARM_DYNAMICS_PARAMS);
         setState(createInitialArmDynamicsState(DEFAULT_ARM_DYNAMICS_PARAMS));

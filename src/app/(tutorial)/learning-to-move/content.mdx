@@ -1,35 +1,35 @@
 import { SimToRealGapLab, RewardHackingDemo } from "./widgets";
 
-For chapters 1 through 9, every controller was written explicitly from physics: PID loops, homogeneous transforms, Jacobians, Kalman filters, and gravity compensation.
+In Chapters 1 through 9, every controller came directly from physics: PID loops, homogeneous transforms, Jacobians, Kalman filters, and gravity compensation.
 
-For a quadruped sprinting over loose gravel or a dexterous hand rotating a cube in its fingers, writing exact contact equations and hand-tuning gains across thousands of edge cases breaks down. Instead, modern robotics increasingly trains a **policy** $\pi_\theta(a \mid o)$—a neural network mapping observations directly to actuator commands—inside massively parallel physics simulators running thousands of robots faster than real time.
+For a quadruped running over loose gravel or a multi-finger hand rotating a cube, writing exact contact equations and hand-tuning gains across every edge case stops scaling. Modern robotics often trains a **policy** $\pi_\theta(a \mid o)$ instead: a neural network that maps observations directly to actuator commands, trained across thousands of parallel physics simulations faster than real time.
 
 ## The sim-to-real gap and domain randomization
 
-Software developers naturally assume that if a trained policy balances with 100% reliability in simulation, copying the weights onto the robot finishes the job.
+A policy that balances 100% of the time in simulation rarely works when copied straight onto physical hardware.
 
-In reality, no simulator matches hardware exactly. Real links weigh a few percent more, gears have extra friction, and camera-to-motor **latency** adds tens of milliseconds of phase lag. A policy trained in one crisp, fixed simulator quietly exploits those exact idealized physics—and collapses the moment you deploy it onto hardware.
+No simulator matches hardware exactly. Real links weigh a few percent more, gears have extra friction, and camera-to-motor latency adds tens of milliseconds of phase lag. A policy trained in one fixed simulator relies on those exact simulated numbers and fails once deployed on hardware.
 
-The fix is counterintuitive: make training *harder and messier*. With **domain randomization**, every training episode randomly perturbs link mass, floor friction, sensor noise, and actuator delay. The optimizer cannot rely on one fragile trick; it is forced to learn a calmer, high-margin policy that survives across the entire envelope of plausible realities.
+**Domain randomization** fixes this by making training noisier and harder. Each training episode randomly shifts link mass, floor friction, sensor noise, and actuator delay. Because no single fragile trick works across every episode, the optimizer learns a calmer policy with enough safety margin to survive real hardware variation.
 
-Test both policies side-by-side below.
+Compare both policies side by side below.
 
 <SimToRealGapLab />
 
 ## Be careful what you optimize: Reward hacking
 
-In reinforcement learning (RL), the engineer no longer writes *how* to walk—only a scalar **reward function** $r(s, a)$ scoring each timestep.
+In reinforcement learning (RL), you stop coding how to walk and write a scalar **reward function** $r(s, a)$ that scores each timestep.
 
-Like a literal-minded compiler optimizer, RL searches relentlessly for the highest-scoring trajectory—including unintended loopholes (**reward hacking**). Reward forward speed too heavily and the robot dives head-first into a high-speed faceplant; reward staying alive too heavily and it freezes like a statue forever; omit an energy penalty and it whips joints violently at maximum torque.
+Like an aggressive compiler optimizer, RL searches for the highest-scoring trajectory, including loopholes (reward hacking). Weight forward speed too heavily and the robot dives into a fast faceplant. Weight staying alive too heavily and it freezes in place. Leave out an energy penalty and it snaps its joints back and forth at maximum torque.
 
-Try shaping the reward weights below to see which behavior wins.
+Adjust the reward weights below to see which behavior wins.
 
 <RewardHackingDemo />
 
 <KeyInsight title="Classical robotics and learned policies work together">
-Modern humanoid and manipulation stacks—including **Vision–Language–Action (VLA)** foundation models—rarely replace Chapters 1–9 outright. Learned policies often run at 10–50 Hz outputting high-level joint targets or end-effector waypoints, while fast classical PD torque loops (1000 Hz), coordinate-frame trees, state estimators, and safety limits keep the hardware stable underneath.
+Modern humanoid and manipulation stacks, including Vision-Language-Action (VLA) models, rarely replace Chapters 1–9. Learned policies often run at 10–50 Hz to output joint targets or end-effector waypoints, while fast classical PD torque loops (1000 Hz), transform trees, state estimators, and safety limits keep the hardware stable underneath.
 </KeyInsight>
 
 <SimBoundary>
-Deploying learned policies onto real hardware demands strict safety cages: torque and velocity clamps, joint-limit soft stops, emergency kill switches, and careful observation-space alignment so physical IMUs and cameras match simulated conventions. Even well-randomized policies can fail abruptly on out-of-distribution terrain or contact events never seen during training.
+Deploying learned policies on real hardware requires strict safety layers: torque and velocity clamps, soft joint limits, emergency kill switches, and exact alignment between physical IMUs or cameras and simulated observations. Even well-randomized policies can fail suddenly on terrain or contact events outside their training range.
 </SimBoundary>

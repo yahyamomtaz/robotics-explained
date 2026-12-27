@@ -168,8 +168,8 @@ export default function SimToRealGapLab() {
   return (
     <WidgetContainer
       title="Sim-to-Real Gap & Domain Randomization"
-      description="Both policies run simultaneously on the exact same physical cart-pole. Compare an aggressive policy trained in a clean nominal simulator against one trained under domain randomization."
-      prompt="In Clean Simulator, both policies balance effortlessly. Now tap 'Deploy to Real Hardware' (adds +25% mass, extra rail friction, and 72 ms actuator delay)—the nominal policy collapses immediately while the randomized policy stays upright."
+      description="Both policies run at the same time on the same physical cart-pole. Compare an aggressive policy trained in a fixed simulator against one trained with domain randomization."
+      prompt="In Clean Simulator, both policies balance without trouble. Tap 'Deploy to Real Hardware' (which adds +25% mass, extra rail friction, and 72 ms actuator delay): the nominal policy falls right away while the randomized policy stays upright."
       onReset={() =>
         resetWith({
           massScale: 1.0,

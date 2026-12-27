@@ -28,7 +28,7 @@ export const chapterQuizzes: Record<string, QuizQuestion[]> = {
       ],
       correctIndex: 1,
       explanation:
-        "A deadband turns the actuator off once |error| ≤ deadband, eliminating endless switching while leaving the cart anywhere inside that tolerance band—especially under wind or slope disturbances.",
+        "A deadband turns the actuator off once |error| ≤ deadband. That stops endless switching, but leaves the cart anywhere inside that band, especially under wind or slope forces.",
     },
     {
       id: "sta-3",
@@ -42,7 +42,7 @@ export const chapterQuizzes: Record<string, QuizQuestion[]> = {
       ],
       correctIndex: 2,
       explanation:
-        "Physical dynamics evolve continuously. At 2 Hz (Δt = 500 ms), each steering command stays frozen for half a second—long enough for an initially helpful correction to aim the robot straight into the corridor wall.",
+        "Physical motion continues between ticks. At 2 Hz (Δt = 500 ms), each steering command stays frozen for half a second, long enough for an initially helpful correction to aim the robot into the wall.",
     },
   ],
 
@@ -149,7 +149,7 @@ export const chapterQuizzes: Record<string, QuizQuestion[]> = {
       ],
       correctIndex: 1,
       explanation:
-        "In the law of cosines for θ₂, cos(θ₂) fixes |θ₂| but leaves the sign (±) free—producing mirror-image elbow-up and elbow-down postures.",
+        "In the law of cosines for θ₂, cos(θ₂) fixes |θ₂| but leaves the sign (±) free, producing mirror-image elbow-up and elbow-down postures.",
     },
     {
       id: "kin-2",
@@ -199,16 +199,16 @@ export const chapterQuizzes: Record<string, QuizQuestion[]> = {
     {
       id: "sen-2",
       prompt:
-        "What is the fundamental trade-off when you widen a naive moving-average window to smooth a noisy position beacon?",
+        "What is the main trade-off when you widen a moving-average window to smooth a noisy position beacon?",
       choices: [
         "It increases random jitter",
-        "It reduces jitter, yet introduces phase lag that falls behind sudden turns or accelerations",
+        "It reduces jitter, but adds lag that falls behind sudden turns or accelerations",
         "It removes constant sensor bias automatically",
         "It turns Gaussian noise into wheel slip",
       ],
       correctIndex: 1,
       explanation:
-        "Averaging the last N samples shrinks zero-mean noise by √N, while anchoring the estimate to older positions—introducing roughly (N−1)/2 samples of lag during motion.",
+        "Averaging the last N samples shrinks zero-mean noise by √N, but anchors the estimate to older positions and adds roughly (N−1)/2 samples of lag during motion.",
     },
     {
       id: "sen-3",
@@ -267,7 +267,7 @@ export const chapterQuizzes: Record<string, QuizQuestion[]> = {
       ],
       correctIndex: 1,
       explanation:
-        "A unimodal Gaussian can only place one peak—averaging two possible doors puts the mean in the empty hallway between them. Particles hold multiple competing hypotheses simultaneously until observations eliminate the wrong ones.",
+        "A single Gaussian has only one peak, so averaging two possible doors puts the mean in the empty hallway between them. Particles hold multiple competing hypotheses at once until new readings rule out the wrong ones.",
     },
   ],
 
@@ -284,7 +284,7 @@ export const chapterQuizzes: Record<string, QuizQuestion[]> = {
       ],
       correctIndex: 1,
       explanation:
-        "In log-odds form, multiplying Bayes likelihood ratios turns into adding L_occ on hit cells and subtracting L_free on traversed free cells—fast, numerically stable, and easy to clamp.",
+        "In log-odds form, multiplying Bayes likelihood ratios becomes adding L_occ on hit cells and subtracting L_free on free cells. That is fast, numerically stable, and easy to clamp.",
     },
     {
       id: "slam-2",
@@ -329,7 +329,7 @@ export const chapterQuizzes: Record<string, QuizQuestion[]> = {
       ],
       correctIndex: 1,
       explanation:
-        "In C-space, planning for a multi-link arm or wide chassis reduces to finding a path for a single point through collision-free configurations—even though simple physical obstacles warp into curved C-space barriers.",
+        "In C-space, planning for a multi-link arm or wide chassis becomes finding a path for a single point through free configurations, even though simple physical obstacles turn into curved barriers.",
     },
     {
       id: "plan-2",
@@ -357,7 +357,7 @@ export const chapterQuizzes: Record<string, QuizQuestion[]> = {
       ],
       correctIndex: 1,
       explanation:
-        "The curse of dimensionality makes full C-space grids intractable past 3–4 DOF. Sampling-based trees explore free space directly via point and segment collision queries.",
+        "The curse of dimensionality makes full C-space grids impractical past 3–4 DOF. Sampling-based trees explore free space directly with point and segment collision checks.",
     },
   ],
 
@@ -365,7 +365,7 @@ export const chapterQuizzes: Record<string, QuizQuestion[]> = {
     {
       id: "dyn-1",
       prompt:
-        "Why does a horizontal robot arm carrying a heavy payload sag below its target under pure PD control—and how does gravity compensation fix it?",
+        "Why does a horizontal robot arm carrying a heavy payload sag under pure PD control, and how does gravity compensation fix it?",
       choices: [
         "PD control only pushes back after position error builds up; gravity compensation adds feedforward torque +g(q) upfront to cancel weight directly",
         "PD control ignores joint angles",
@@ -374,7 +374,7 @@ export const chapterQuizzes: Record<string, QuizQuestion[]> = {
       ],
       correctIndex: 0,
       explanation:
-        "Without feedforward g(q), the shoulder must droop until Kp·e balances gravitational torque. Adding +g(q) cancels weight proactively so PD only handles small perturbations (up to the physical motor torque limit).",
+        "Without feedforward g(q), the shoulder has to droop until Kp·e balances gravity. Adding +g(q) cancels weight ahead of time so PD only handles small errors, up to the motor torque limit.",
     },
     {
       id: "dyn-2",
@@ -402,7 +402,7 @@ export const chapterQuizzes: Record<string, QuizQuestion[]> = {
       ],
       correctIndex: 1,
       explanation:
-        "Preventing vertical slip is only half the problem—an off-center grasp introduces a rotational lever arm that twists the object out unless torsional friction or multi-contact geometry resists it.",
+        "Preventing vertical slip is only half the problem. An off-center grasp creates a rotational lever arm that twists the object out unless torsional friction or multi-contact geometry resists it.",
     },
   ],
 
@@ -427,13 +427,13 @@ export const chapterQuizzes: Record<string, QuizQuestion[]> = {
         "How does domain randomization improve real-world transfer without needing a perfect simulator?",
       choices: [
         "It removes friction from the real floor",
-        "By randomizing mass, friction, latency, and sensor noise across training episodes, the optimizer is forced to find a policy robust across an entire envelope of physical realities",
+        "Randomizing mass, friction, latency, and sensor noise across training episodes forces the optimizer to learn a policy that holds up across a wide range of hardware conditions",
         "It replaces RL with open-loop control",
         "It eliminates the need for motor torque limits",
       ],
       correctIndex: 1,
       explanation:
-        "If the real robot's true parameters fall inside the randomized training distribution, a policy that survives all randomized episodes transfers cleanly zero-shot.",
+        "If the real robot's parameters fall inside the randomized training range, a policy that survives every randomized episode can transfer without real-world fine-tuning.",
     },
     {
       id: "rl-3",
@@ -441,7 +441,7 @@ export const chapterQuizzes: Record<string, QuizQuestion[]> = {
         "What is reward hacking in robotic reinforcement learning?",
       choices: [
         "Encrypting reward weights before deployment",
-        "The RL optimizer discovering an unintended loophole (such as freezing in place for survival bonuses or lunging into a fast faceplant) that maximizes your written formula without solving the real task",
+        "The RL optimizer finding a loophole (such as freezing in place for survival bonuses or lunging into a fast faceplant) that maximizes the reward formula without solving the intended task",
         "Hardware overheating during training",
         "Using classical PID underneath a learned policy",
       ],

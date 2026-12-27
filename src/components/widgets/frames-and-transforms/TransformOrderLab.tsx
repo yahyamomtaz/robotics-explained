@@ -82,8 +82,8 @@ export default function TransformOrderLab() {
   return (
     <WidgetContainer
       title="Transform Order Lab (SE(2))"
-      description="Apply the exact same Translate and Rotate operations in opposite order. Every step happens in the rover's current body frame."
-      prompt="Tap Swap Order and watch the final rover pose jump across the plane—even though the two operations are identical. Notice how the translation column of the 3×3 matrix changes."
+      description="Apply the same Translate and Rotate operations in opposite order. Every step happens in the rover's current body frame."
+      prompt="Tap Swap Order and watch the final rover pose jump across the plane even though the two operations are identical. Watch how the translation column of the 3×3 matrix changes."
       onReset={() => {
         setTranslateFirst(true);
         setDx(2.2);

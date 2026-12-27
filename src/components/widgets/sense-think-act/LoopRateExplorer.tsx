@@ -123,8 +123,8 @@ export default function LoopRateExplorer() {
   return (
     <WidgetContainer
       title="Control Loop Frequency Explorer"
-      description="The exact same steering controller runs on continuous physics. Only the software tick rate (Hz) changes—amber dots mark where the robot actually samples its sensors."
-      prompt="Tap 100 Hz to watch smooth tracking, then drop to 4 Hz to see weaving and 2 Hz to crash off the road. Notice how holding an outdated steering command between sparse amber dots throws the robot into the wall."
+      description="The same steering controller runs on continuous physics while only the software tick rate (Hz) changes. Amber dots mark where the robot samples its sensors."
+      prompt="Tap 100 Hz for steady tracking, then drop to 4 Hz to see weaving and 2 Hz to crash off the road. Holding an outdated steering command between sparse amber dots sends the robot into the wall."
       onReset={() => {
         setParams(DEFAULT_LOOP_RATE_PARAMS);
         setState(createInitialLoopRateState());
