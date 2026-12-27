@@ -2,6 +2,7 @@
 
 An interactive tutorial site for software engineers new to physical robotics. Adjust sliders, turn on floor disturbances, and push browser simulations until they fail to see how control loops, kinematics, estimation, and contact physics work.
 
+Live Site: [Robotics Explained](https://robotics-explained.vercel.app/)
 Inspired by [Learn AI Layer by Layer](https://github.com/robennals/ai-explained).
 
 ## What's here
