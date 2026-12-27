@@ -10,7 +10,7 @@ const SLUG = "introduction";
 export const metadata: Metadata = {
   title: "Introduction",
   description:
-    "How to use Learn Robotics Layer by Layer: an interactive first-principles guide for software engineers new to physical hardware.",
+    "How to use Robotics Explained: an interactive guide for software engineers new to physical hardware.",
 };
 
 export default function IntroductionPage() {

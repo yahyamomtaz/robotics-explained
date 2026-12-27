@@ -9,7 +9,7 @@ export function SiteHeader() {
           className="flex items-center gap-2.5 font-semibold tracking-tight text-foreground"
         >
           <span className="text-base sm:text-lg">
-            Learn Robotics Layer by Layer
+            Robotics Explained
           </span>
         </Link>
         <nav

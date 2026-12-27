@@ -1,4 +1,4 @@
-# Learn Robotics Layer by Layer
+# Robotics Explained
 
 An interactive tutorial site for software engineers new to physical robotics. Adjust sliders, turn on floor disturbances, and push browser simulations until they fail to see how control loops, kinematics, estimation, and contact physics work.
 

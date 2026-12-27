@@ -16,7 +16,7 @@ export default function HomePage() {
     <main className="mx-auto max-w-6xl px-6 pb-24">
       <div className="mx-auto max-w-3xl py-14 text-center sm:py-16">
         <h1 className="text-4xl font-bold tracking-tight text-foreground sm:text-5xl">
-          Learn Robotics Layer by Layer
+          Robotics Explained
         </h1>
         <p className="mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-muted">
           A hands-on guide to how robots move, sense, and stay stable, written

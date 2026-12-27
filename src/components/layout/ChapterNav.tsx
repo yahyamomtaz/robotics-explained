@@ -61,7 +61,7 @@ export function ChapterNav({ slug }: ChapterNavProps) {
             Curriculum Complete · Chapters 1–10
           </div>
           <h2 className="mt-1 text-lg font-bold text-foreground">
-            You&apos;ve completed Learn Robotics Layer by Layer
+            You&apos;ve completed Robotics Explained
           </h2>
           <p className="mt-1.5 text-sm text-muted">
             You have worked through open-loop wheel drift, PID loops,

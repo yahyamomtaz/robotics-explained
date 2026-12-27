@@ -10,7 +10,7 @@ const SLUG = "glossary";
 export const metadata: Metadata = {
   title: "Robotics Glossary",
   description:
-    "Every core robotics term used in Learn Robotics Layer by Layer, with concise definitions, software-vs-robotics notes, and chapter backlinks.",
+    "Core robotics terms used in Robotics Explained, with concise definitions, software-vs-robotics notes, and chapter backlinks.",
 };
 
 export default function GlossaryPage() {
